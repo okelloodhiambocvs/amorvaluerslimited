@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --primary: #0B1F3A;
+    --secondary: #005BAC;
+    --accent: #C9A227;
+    --neutral-light: #F5F7FA;
+    --neutral-dark: #4A4A4A;
+  }
+
+  *, *::before, *::after {
+    font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+  }
+
+  body {
+    font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+    color: #1E293B;
+    background-color: #F5F7FA;
+    line-height: 1.6;
+  }
+
+  button, input, select, textarea, nav, label, .font-secondary {
+    font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom font utilities for Futura typography specs */
+.font-heading {
+  font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+}
+
+.font-sans {
+  font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1F3A;
+}
+::-webkit-scrollbar-thumb {
+  background: #005BAC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
+}
+
+/* Custom pulse glow */
+@keyframes subtle-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(201, 162, 39, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(201, 162, 39, 0.4);
+  }
+}
+
+.glow-gold {
+  animation: subtle-glow 3s infinite ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.25s ease-out forwards;
+}
+
