@@ -1,0 +1,6 @@
+{
+  "name": "Amor Valuers Limited",
+  "description": "Premier property valuation, asset valuation, and real estate consultancy firm in Kenya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
