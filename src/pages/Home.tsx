@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  Building2, Cpu, Compass, Building, Leaf, Users, ShieldCheck, TrendingUp,
-  Phone, Calculator, ArrowRight
-} from 'lucide-react';
+import { Phone, Calculator, ArrowRight, Eye } from 'lucide-react';
 import keyHandoverImg from '../assets/images/african_key_handover_1785229766246.jpg';
 import valuationDocsImg from '../assets/images/property_valuation_docs_1785229902524.jpg';
 import { COMPANY_DETAILS, CORE_SERVICES } from '../data/companyData';
@@ -15,27 +12,6 @@ interface HomeProps {
   onNavigate: (route: PageRoute, targetId?: string) => void;
   onOpenValuationModal: () => void;
 }
-
-const getServiceIcon = (iconName: string) => {
-  switch (iconName) {
-    case 'Cpu':
-      return Cpu;
-    case 'Compass':
-      return Compass;
-    case 'Building':
-      return Building;
-    case 'Leaf':
-      return Leaf;
-    case 'Users':
-      return Users;
-    case 'ShieldCheck':
-      return ShieldCheck;
-    case 'TrendingUp':
-      return TrendingUp;
-    default:
-      return Building2;
-  }
-};
 
 export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) => {
   return (
@@ -143,9 +119,9 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
         </div>
       </section>
 
-      {/* 3. CORE CONSULTANCY & VALUATION SERVICES — LOGO COLOR (#01465A), CONCISE TITLES + LINKS ONLY */}
+      {/* 3. CORE CONSULTANCY & VALUATION SERVICES — LOGO COLOR (#01465A), ICON-ONLY ACTIONS */}
       <section className="bg-[#01465A] text-white py-8 lg:py-10">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="text-3xl sm:text-4xl font-heading font-normal text-white">
               Our Core Consultancy & Valuation Services
@@ -160,38 +136,36 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-            {CORE_SERVICES.slice(0, 8).map((service) => {
-              const ServiceIcon = getServiceIcon(service.iconName);
-              return (
-                <div
-                  key={service.id}
-                  className="bg-white/8 p-5 rounded-md flex flex-col justify-between space-y-4"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <ServiceIcon className="w-5 h-5 text-[#F6C453] shrink-0" />
-                    <h3 className="text-lg font-heading font-normal text-white leading-snug">
-                      {service.title}
-                    </h3>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CORE_SERVICES.slice(0, 8).map((service) => (
+              <div
+                key={service.id}
+                className="bg-white/8 px-4 py-3.5 rounded-md flex flex-col justify-between gap-2"
+              >
+                <h3 className="text-base sm:text-lg font-heading font-normal text-white leading-snug">
+                  {service.title}
+                </h3>
 
-                  <div className="flex items-center justify-between text-sm">
-                    <button
-                      onClick={() => onNavigate('services', service.id)}
-                      className="font-medium text-white hover:text-[#F6C453] hover:underline transition-colors"
-                    >
-                      View Details
-                    </button>
-                    <button
-                      onClick={onOpenValuationModal}
-                      className="font-medium text-slate-200 hover:text-white transition-colors"
-                    >
-                      Request Quote
-                    </button>
-                  </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => onNavigate('services', service.id)}
+                    aria-label={`View details for ${service.title}`}
+                    title="View details"
+                    className="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white hover:text-[#F6C453] inline-flex items-center justify-center transition-colors"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={onOpenValuationModal}
+                    aria-label={`Request quotation for ${service.title}`}
+                    title="Request quotation"
+                    className="w-8 h-8 rounded-md bg-[#C68B0A] hover:bg-[#a87508] text-white inline-flex items-center justify-center transition-colors"
+                  >
+                    <Calculator className="w-4 h-4" />
+                  </button>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>

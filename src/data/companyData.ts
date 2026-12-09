@@ -90,7 +90,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: true,
     shortDesc: 'Independent statutory & market valuation for land, residential, commercial, and industrial developments nationwide.',
-    fullDesc: 'Amor Valuers Limited delivers rigorous, legally defensible property valuation reports complying with the Valuers Act Cap 532, ISK Valuation Standards, and International Valuation Standards (IVS). Our reports support bank mortgage approvals, compulsory land acquisition, financial reporting, estate planning, and litigation.',
+    fullDesc: 'Amor Valuers Limited delivers rigorous, legally defensible property valuation reports complying with the Valuers Act Cap 532, Institution of Surveyors of Kenya (ISK) standards, and International Valuation Standards (IVS). Our licensed valuers assess agricultural land, residential estates, commercial office towers, mixed-use developments, and industrial warehouses across all 47 counties.',
+    overviewParagraphs: [
+      'Every report establishes defensible Open Market Value (OMV), Forced Sale Value (FSV), rental value, or statutory rating value supported by empirical sales evidence, verified land registry searches, and GIS boundary audits.',
+      'Our valuations are widely accepted by commercial banks, SACCOs, the Environment and Land Court (ELC), probate registries, Kenya Revenue Authority (KRA), corporate auditors, and private investors.'
+    ],
     iconName: 'Building2',
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -100,10 +104,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Turnaround in as fast as 48 hours for standard residential'
     ],
     process: [
-      { step: 1, title: 'Inquiry & Document Review', desc: 'Title deed, search certificate, and architectural plans review.' },
-      { step: 2, title: 'On-Site Property Inspection', desc: 'Detailed spatial measurements, structural audit, and neighborhood analysis.' },
-      { step: 3, title: 'Market Data Triangulation', desc: 'Analysis of recent registered sales transactions, lease yields, and land economics.' },
-      { step: 4, title: 'Report Certification', desc: 'Full VRB-stamped valuation report delivered in digital & hard copy formats.' }
+      {
+        step: 1,
+        title: 'Title Verification & Statutory Scoping',
+        desc: 'We examine copies of title deeds, official Ardhisasa and Ministry of Lands registry searches, cadastral deed plans, and county zoning ordinances to confirm legal tenure, acreage, and any registered encumbrances.'
+      },
+      {
+        step: 2,
+        title: 'Site Inspection & Market Triangulation',
+        desc: 'Our registered valuers conduct on-site physical measurements, structural condition audits, and neighborhood checks while triangulating recent verified comparable sales, rental yields, and construction cost indices.'
+      },
+      {
+        step: 3,
+        title: 'Valuation Modeling & VRB Sign-Off',
+        desc: 'Applying Direct Market Comparison, Income Capitalization, or Depreciated Replacement Cost methodologies, every report undergoes dual-tier peer review before final sealing and dispatch.'
+      }
     ],
     industriesServed: ['Financial Institutions', 'Government', 'Private Investors', 'Law Firms', 'Developers'],
     faqs: [
@@ -117,7 +132,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: true,
     shortDesc: 'Comprehensive valuation of plant, machinery, heavy equipment, office fleets, motor vehicles, and infrastructure assets.',
-    fullDesc: 'We specialize in physical and financial auditing of capital assets for balance sheet updating, IFRS compliance, insurance coverage, asset collateralization, merger & acquisition, and tax depreciation schedules.',
+    fullDesc: 'We specialize in the physical inspection and financial valuation of movable and fixed capital assets for balance sheet reporting, IFRS 16 and IAS 16 compliance, insurance placement, collateralized lending, mergers and acquisitions, and disposal planning.',
+    overviewParagraphs: [
+      'Our asset valuation team assesses manufacturing lines, agricultural processing plants, hospital diagnostic equipment, earthmoving machinery, motor vehicle fleets, and corporate IT infrastructure across Kenya.',
+      'By reconciling physical plant conditions against current Original Equipment Manufacturer (OEM) replacement benchmarks, we help boards, financial auditors, and lenders establish defensible fair market and depreciated replacement values.'
+    ],
     iconName: 'Cpu',
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -127,10 +146,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Audit & IFRS 16 Standards Compliance'
     ],
     process: [
-      { step: 1, title: 'Asset Inventory Listing', desc: 'Categorization of machinery, serial numbers, and acquisition history.' },
-      { step: 2, title: 'Technical Inspection', desc: 'Assessment of operational state, maintenance history, and economic life span.' },
-      { step: 3, title: 'Replacement & Residual Valuation', desc: 'Global equipment benchmarking and local salvage market analysis.' },
-      { step: 4, title: 'Comprehensive Register & Report', desc: 'Categorized asset register with financial valuation schedule.' }
+      {
+        step: 1,
+        title: 'Asset Ledger & Inventory Audit',
+        desc: 'We reconcile existing accounting fixed asset schedules against physical plant, machinery, fleets, and office equipment, recording serial numbers, model specifications, and commissioning history.'
+      },
+      {
+        step: 2,
+        title: 'Technical Condition & Obsolescence Check',
+        desc: 'Our asset specialists inspect operational performance, maintenance logs, remaining useful economic life, and any physical wear or technological obsolescence across active equipment.'
+      },
+      {
+        step: 3,
+        title: 'DRC Modeling & IFRS Asset Register',
+        desc: 'Benchmarking global OEM replacement pricing and local resale markets, we compute Depreciated Replacement Cost and Fair Value and deliver an audit-ready valuation report and categorized schedule.'
+      }
     ],
     industriesServed: ['Manufacturing', 'Agriculture', 'Hospitals', 'Infrastructure', 'Government'],
     faqs: [
@@ -143,7 +173,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Consultancy',
     popular: false,
     shortDesc: 'Strategic advisory, development appraisal, highest-and-best-use studies, and real estate investment modeling.',
-    fullDesc: 'Amor Valuers Limited guides institutional developers, funds, and landowners through strategic property lifecycle decisions. We analyze spatial urban economics, zoning guidelines, demographic shifts, and financial returns to unlock optimal land value.',
+    fullDesc: 'Amor Valuers Limited guides institutional developers, real estate funds, corporate occupiers, and private landowners through high-stakes property lifecycle and land-use decisions across East Africa.',
+    overviewParagraphs: [
+      'We evaluate urban land economics, county physical planning regulations, demographic absorption trends, and capital efficiency to identify the most profitable and sustainable development strategy for every parcel.',
+      'From Highest and Best Use (HBU) analysis to joint-venture structuring and portfolio optimization, our recommendations equip decision-makers with clear financial metrics before committing development capital.'
+    ],
     iconName: 'Compass',
     image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -153,10 +187,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Urban Planning & Zoning Advisory'
     ],
     process: [
-      { step: 1, title: 'Site Selection & Macro Analysis', desc: 'Evaluating location dynamics and infrastructure connectivity.' },
-      { step: 2, title: 'Financial Modeling', desc: 'NPV, IRR, Payback Period, and Sensitivity Scenarios under varying market yields.' },
-      { step: 3, title: 'Risk Mitigation Strategy', desc: 'Identifying legal, environmental, and spatial absorption bottlenecks.' },
-      { step: 4, title: 'Strategic Roadmap Presentation', desc: 'Executive deck & full technical advisory report.' }
+      {
+        step: 1,
+        title: 'Site Economics & Zoning Analysis',
+        desc: 'We evaluate site accessibility, infrastructure capacity, county zoning bylaws, and surrounding commercial or residential demand to establish what development options are legally permissible and physically viable.'
+      },
+      {
+        step: 2,
+        title: 'Highest-and-Best-Use & Yield Modeling',
+        desc: 'Testing alternative development mixes through Discounted Cash Flow (DCF), Internal Rate of Return (IRR), and Net Present Value (NPV) scenarios, we quantify returns under varying yield and absorption assumptions.'
+      },
+      {
+        step: 3,
+        title: 'Strategic Advisory & JV Roadmap',
+        desc: 'We deliver an executive technical report detailing recommended product mix, phasing schedule, joint-venture equity ratios, and risk mitigation strategies ready for board or financier review.'
+      }
     ],
     industriesServed: ['Developers', 'Private Investors', 'Corporate Organizations', 'NGOs'],
     faqs: [
@@ -169,7 +214,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Management',
     popular: true,
     shortDesc: 'End-to-end administration of commercial office towers, residential estates, shopping centers, and industrial parks.',
-    fullDesc: 'We maximize net operating income (NOI) and preserve capital value for property owners through proactive facility maintenance, lease administration, rent collection, tenant relationship management, and utility billing.',
+    fullDesc: 'We protect capital value and maximize Net Operating Income (NOI) for institutional and private landlords through disciplined administration of commercial office buildings, retail malls, residential estates, and industrial parks.',
+    overviewParagraphs: [
+      'Our estate management practice handles the full operational cycle—from tenant vetting and lease negotiation to rent collection, service-charge accounting, utility reconciliation, and preventive engineering maintenance.',
+      'Property owners receive transparent monthly cash-flow statements, variance reports, and proactive occupancy strategies designed to sustain high tenant retention and long-term asset appreciation.'
+    ],
     iconName: 'Building',
     image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -179,10 +228,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Strict Compliance with Environmental & Safety Codes'
     ],
     process: [
-      { step: 1, title: 'Property Onboarding', desc: 'Condition audit, inventory registration, and tenancy contract review.' },
-      { step: 2, title: 'Tenant Engagement & Billing', desc: 'Automated invoice dispatch and rent escrow accounting.' },
-      { step: 3, title: 'Facility Maintenance', desc: 'Contractor management, elevator/HVAC servicing, security & cleaning.' },
-      { step: 4, title: 'Owner Financial Reporting', desc: 'Monthly cash flow, variance analysis, and operational summary dispatches.' }
+      {
+        step: 1,
+        title: 'Property Onboarding & Lease Audit',
+        desc: 'We perform an initial structural and mechanical condition survey, verify utility sub-metering, audit service-charge budgets, and review every active tenancy agreement for statutory compliance.'
+      },
+      {
+        step: 2,
+        title: 'Tenant Administration & Rent Escrow',
+        desc: 'We manage vetted tenant onboarding, lease renewals, automated rent and service-charge invoicing, prompt owner disbursements, and structured arrears follow-up.'
+      },
+      {
+        step: 3,
+        title: 'Preventive Maintenance & Owner Reporting',
+        desc: 'Supervising contracted security, cleaning, HVAC, and lift maintenance teams, we keep properties compliant and deliver transparent monthly financial and operational statements.'
+      }
     ],
     industriesServed: ['Corporate Organizations', 'Developers', 'Private Investors', 'Institutional Landlords'],
     faqs: [
@@ -195,7 +255,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Environmental',
     popular: true,
     shortDesc: 'NEMA-certified Environmental Impact Assessments (EIA), audits, compliance monitoring, and sustainability advisory.',
-    fullDesc: 'As accredited NEMA Lead Experts, Amor Valuers Limited conducts comprehensive Environmental Impact Assessments (EIA), Environmental Audits (EA), Strategic Environmental Assessments (SEA), and ESG compliance frameworks for projects across Kenya.',
+    fullDesc: 'As accredited NEMA Lead Experts, Amor Valuers Limited conducts Environmental Impact Assessments (EIA), Environmental Audits (EA), Strategic Environmental Assessments (SEA), and ESG advisory frameworks across Kenya.',
+    overviewParagraphs: [
+      'Under the Environmental Management and Co-ordination Act (EMCA Cap 387), infrastructure, real estate, industrial, and water developments require statutory environmental clearance prior to and during operation.',
+      'Our multidisciplinary team manages baseline ecological sampling, community stakeholder hearings, Environmental Management Plans (EMP), and direct regulatory submissions to keep your project compliant and on schedule.'
+    ],
     iconName: 'Leaf',
     image: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -205,10 +269,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Community Engagement & Public Hearing Oversight'
     ],
     process: [
-      { step: 1, title: 'Environmental Screening & Scoping', desc: 'Initial baseline studies and terms of reference (TOR) submission.' },
-      { step: 2, title: 'Field Sampling & Social Impact Analysis', desc: 'Air, noise, water quality sampling and stakeholder consultations.' },
-      { step: 3, title: 'Environmental Management Plan (EMP)', desc: 'Designing mitigation measures and monitoring schedules.' },
-      { step: 4, title: 'NEMA Submission & Approval', desc: 'Securing official NEMA license certification.' }
+      {
+        step: 1,
+        title: 'Screening & NEMA Terms of Reference',
+        desc: 'We screen the proposed development under EMCA Cap 387 schedules, map baseline environmental sensitivities, and submit formal scoping Terms of Reference to NEMA.'
+      },
+      {
+        step: 2,
+        title: 'Field Sampling & Public Participation',
+        desc: 'Our lead experts carry out air, noise, soil, and water quality measurements alongside documented public consultations and stakeholder hearings with neighboring communities.'
+      },
+      {
+        step: 3,
+        title: 'EMP Design & NEMA License Issuance',
+        desc: 'We compile a rigorous Environmental Management and Monitoring Plan (EMP) with practical mitigation controls and manage NEMA technical reviews through to final license approval.'
+      }
     ],
     industriesServed: ['Government', 'Infrastructure', 'Manufacturing', 'Developers', 'Agriculture'],
     faqs: [
@@ -221,7 +296,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Environmental',
     popular: false,
     shortDesc: 'Social impact analysis, compensation matrices, and community resettlement advisory for linear & mega infrastructure projects.',
-    fullDesc: 'We assist international development banks, national government authorities, and concessionaires in formulating Resettlement Action Plans (RAP) aligned with World Bank Safeguard Policies (OP 4.12), IFC Performance Standard 5, and Kenyan Land Laws.',
+    fullDesc: 'We partner with national government ministries, county authorities, concessionaires, and development finance institutions to design and implement Resettlement Action Plans (RAP) for highways, energy corridors, urban renewal, and irrigation schemes.',
+    overviewParagraphs: [
+      'Every RAP assignment harmonizes Kenyan constitutional and land laws with World Bank Safeguard Policies (OP 4.12) and IFC Performance Standard 5 to protect vulnerable households and project timelines.',
+      'Our specialists deliver household socio-economic censuses, non-depreciated replacement cost asset valuations, livelihood restoration frameworks, and community Grievance Redress Mechanisms.'
+    ],
     iconName: 'Users',
     image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -231,10 +310,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Grievance Redress Mechanism (GRM) Architecture'
     ],
     process: [
-      { step: 1, title: 'Census & Asset Inventory', desc: 'Enumerating Project Affected Persons (PAPs) and cataloging structures/crops.' },
-      { step: 2, title: 'Valuation & Replacement Cost Matrix', desc: 'Establishing non-depreciated replacement values for assets.' },
-      { step: 3, title: 'Public Stakeholder Consultations', desc: 'Facilitating transparent community dialogues and GRM setup.' },
-      { step: 4, title: 'RAP Framework Finalization', desc: 'Submission to funding agencies and line ministries.' }
+      {
+        step: 1,
+        title: 'Corridor Census & Asset Enumeration',
+        desc: 'We map the acquisition footprint, conduct socio-economic household surveys, and catalog affected land parcels, buildings, crops, and livelihoods for every Project Affected Person (PAP).'
+      },
+      {
+        step: 2,
+        title: 'Replacement Cost & Entitlement Matrix',
+        desc: 'We calculate non-depreciated replacement values plus disturbance and transition allowances aligned with Kenyan law, IFC Performance Standard 5, and World Bank safeguards.'
+      },
+      {
+        step: 3,
+        title: 'Disclosure, GRM Setup & RAP Delivery',
+        desc: 'Facilitating transparent community disclosure forums and establishing Grievance Redress Mechanisms (GRM), we finalize and submit the RAP dossier for ministry and lender clearance.'
+      }
     ],
     industriesServed: ['Government', 'Infrastructure', 'NGOs', 'Development Finance Institutions'],
     faqs: [
@@ -247,7 +337,11 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Consultancy',
     popular: true,
     shortDesc: 'Rigorous legal, spatial, and land ownership searches to protect buyers, banks, and funds from land fraud.',
-    fullDesc: 'Navigating Kenya real estate transactions requires uncompromising due diligence. Amor Valuers verifies physical parcel boundaries on ground against survey maps (RJM), inspects Land Registry records, checks for encumbrances, land rates arrears, and land acquisition overlays.',
+    fullDesc: 'Real estate acquisitions and collateralized lending in Kenya demand thorough documentary and physical verification before capital changes hands. Amor Valuers Limited conducts end-to-end due diligence across urban and rural land parcels.',
+    overviewParagraphs: [
+      'An online or registry search alone cannot detect physical boundary encroachments, unregistered leases, riparian buffers, or fraudulent double allocations.',
+      'We combine Ministry of Lands and Survey of Kenya historical record audits with physical ground beacon checks and county rates verifications to give buyers, advocates, and banks total transaction certainty.'
+    ],
     iconName: 'ShieldCheck',
     image: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=1200&auto=format&fit=crop',
     benefits: [
@@ -257,10 +351,21 @@ export const CORE_SERVICES: ServiceItem[] = [
       'Comprehensive Risk Mitigation Audit Document'
     ],
     process: [
-      { step: 1, title: 'Official Search & Registry Audit', desc: 'Verifying white card entries at Survey & Land Registries.' },
-      { step: 2, title: 'Physical Boundary Ground Verification', desc: 'Checking beacons, neighboring encroachments, and road reserves.' },
-      { step: 3, title: 'County & Utility Search', desc: 'Verifying land rates payments, land rent clearing, and utility wayleaves.' },
-      { step: 4, title: 'Final Due Diligence Advisory Certificate', desc: 'Comprehensive verdict on property safety.' }
+      {
+        step: 1,
+        title: 'Registry & Historical Chain Audit',
+        desc: 'We inspect official land registry searches, historical green and white card entries, caveats, charges, and land rates or ground rent arrears at county and national land offices.'
+      },
+      {
+        step: 2,
+        title: 'Ground Boundary & Encroachment Survey',
+        desc: 'Working with licensed land surveyors, we verify physical beacons against Registry Index Maps (RIM) and deed plans to uncover road reserves, utility wayleaves, or neighbor encroachments.'
+      },
+      {
+        step: 3,
+        title: 'Clearance Verdict & Advisory Report',
+        desc: 'We consolidate registry extracts, spatial overlays, and statutory compliance findings into a definitive Due Diligence Advisory Report highlighting actionable risks before purchase or lending.'
+      }
     ],
     industriesServed: ['Law Firms', 'Private Investors', 'Banks', 'Corporate Organizations'],
     faqs: [
@@ -273,15 +378,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Advisory',
     popular: false,
     shortDesc: 'In-depth market research, financial viability analysis, demand forecasting, and project structuring for mega investments.',
-    fullDesc: 'We equip investors and private equity firms with empirical market research, demographic forecasting, and cash flow projections to determine project feasibility across commercial, affordable housing, mixed-use, and industrial asset classes.',
+    fullDesc: 'We equip institutional investors, developers, private equity funds, and lenders with primary market research and quantitative financial modeling to validate large-scale real estate and infrastructure ventures.',
+    overviewParagraphs: [
+      'Covering affordable housing, commercial offices, retail hubs, logistics parks, and hospitality assets, our feasibility studies establish true local demand, achievable rental rates, and realistic absorption timelines.',
+      'Through sensitivity testing across financing costs, construction inflation, and exit capitalization rates, we help sponsors structure resilient, bankable investments.'
+    ],
     iconName: 'TrendingUp',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Demographic & Supply-Demand Forecasts', 'DCF Cash Flow & Yield Analysis', 'Capital Allocation Guidance', 'Exit Strategy Structuring'],
     process: [
-      { step: 1, title: 'Market Intelligence Gathering', desc: 'Primary research on rental yields, vacancy rates, and pipeline supply.' },
-      { step: 2, title: 'Financial Modeling', desc: 'Discounted Cash Flow (DCF), debt coverage ratios, sensitivity tests.' },
-      { step: 3, title: 'Risk Sensitivity Analysis', desc: 'Scenario stress testing against inflation, currency, and construction delays.' },
-      { step: 4, title: 'Investment Proposal Deck', desc: 'Board-ready investment recommendations.' }
+      {
+        step: 1,
+        title: 'Primary Market & Demand Research',
+        desc: 'Our analysts execute county-level field surveys covering demographic shifts, competing supply pipelines, rental yields, occupancy rates, and buyer affordability thresholds.'
+      },
+      {
+        step: 2,
+        title: 'DCF Modeling & Sensitivity Testing',
+        desc: 'We build dynamic financial models evaluating debt-service coverage ratios, IRR, NPV, and break-even occupancy under construction cost, interest rate, and inflation stress tests.'
+      },
+      {
+        step: 3,
+        title: 'Bankable Investment Proposal',
+        desc: 'We deliver a board- and lender-ready Feasibility Study outlining capital allocation, phasing milestones, optimal pricing, and structured exit pathways.'
+      }
     ],
     industriesServed: ['Private Investors', 'Developers', 'Financial Institutions', 'NGOs'],
     faqs: [
@@ -294,15 +414,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: false,
     shortDesc: 'Physical barcode / QR code tagging, digital cataloging, and fixed asset inventory management.',
-    fullDesc: 'We install tamper-evident aluminum, polyester, or RFID tags on corporate equipment, furniture, and IT infrastructure. Combined with our asset valuation software, organizations maintain full audit readiness.',
+    fullDesc: 'Amor Valuers Limited designs and implements physical barcode, QR code, and RFID asset tagging systems paired with reconciled digital Fixed Asset Registers for corporate, healthcare, educational, NGO, and public institutions.',
+    overviewParagraphs: [
+      'Discrepancies between accounting ledgers and physical equipment expose organizations to external audit qualifications, asset shrinkage, and misstated depreciation schedules.',
+      'By installing tamper-evident aluminum or polyester tags across every facility and linking each asset to custodian, location, condition, and valuation records, we establish lasting audit readiness.'
+    ],
     iconName: 'QrCode',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Tamper-evident Barcode & QR code installation', 'Reconciliation with accounting ledgers', 'Loss prevention & theft deterrence', 'Seamless external audit compliance'],
     process: [
-      { step: 1, title: 'Tagging Protocol Design', desc: 'Establishing asset code schema and locations.' },
-      { step: 2, title: 'On-Site Tag Application', desc: 'Affixing durable metallic or barcode tags.' },
-      { step: 3, title: 'Data Capture & Scanning', desc: 'Digital recording of condition, model, and department.' },
-      { step: 4, title: 'Fixed Asset Register Export', desc: 'Delivery of searchable database and audit report.' }
+      {
+        step: 1,
+        title: 'Coding Schema & Tag Specification',
+        desc: 'We design a structured organizational asset coding hierarchy by branch, department, and category, selecting durable anodized aluminum, destructible vinyl, or RFID tags suited to each environment.'
+      },
+      {
+        step: 2,
+        title: 'On-Site Physical Tagging & Scanning',
+        desc: 'Our field teams systematically affix tamper-evident tags across equipment, furniture, and IT hardware while digitally capturing serial numbers, physical condition, and room custodians.'
+      },
+      {
+        step: 3,
+        title: 'Ledger Reconciliation & Register Export',
+        desc: 'We reconcile captured assets against accounting books to flag unrecorded or missing items and deliver a clean, searchable Fixed Asset Register ready for external auditors.'
+      }
     ],
     industriesServed: ['Corporate Organizations', 'Hospitals', 'Schools', 'Government', 'NGOs'],
     faqs: [
@@ -315,15 +450,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: true,
     shortDesc: 'Fast-turnaround, bank-approved valuation reports for residential and commercial home loans.',
-    fullDesc: 'As empanelled valuers for major commercial banks and microfinance institutions across Kenya, Amor Valuers delivers objective mortgage security valuations specifying Open Market Value (OMV) and Forced Sale Value (FSV).',
+    fullDesc: 'As empanelled valuers for leading Kenyan commercial banks, mortgage finance houses, and SACCOs, Amor Valuers Limited prepares objective collateral valuations tailored for residential, commercial, and equity-release lending.',
+    overviewParagraphs: [
+      'Each mortgage valuation report clearly determines Open Market Value (OMV), Forced Sale Value (FSV), and Insurance Reinstatement Value while flagging any structural defects, tenancy risks, or title conditions affecting lender security.',
+      'With regional offices in Nairobi, Kisumu, Eldoret, and Mombasa, our express inspection teams meet tight credit-committee turnarounds nationwide.'
+    ],
     iconName: 'Home',
     image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Empanelled with leading Kenyan financial institutions', 'Express 48-hour turnarounds', 'Rigorous Forced Sale Value (FSV) calculations', 'Digital PDF dispatch directly to bank loan officers'],
     process: [
-      { step: 1, title: 'Bank Instruction Receipt', desc: 'Direct engagement upon lender instruction.' },
-      { step: 2, title: 'Site Inspection', desc: 'Comprehensive photographic and structural audit.' },
-      { step: 3, title: 'Comparable Sales Verification', desc: 'Cross-checking recent neighboring transactions.' },
-      { step: 4, title: 'Direct Bank Submission', desc: 'Secure dispatch to credit risk committee.' }
+      {
+        step: 1,
+        title: 'Lender Instruction & Legal Check',
+        desc: 'Upon receiving bank or SACCO instructions, we verify title ownership, lease tenure, statutory approvals, and official land search status before mobilizing field inspectors.'
+      },
+      {
+        step: 2,
+        title: 'Express Inspection & Sales Audit',
+        desc: 'Our field valuers complete rapid photographic, structural, and neighborhood market audits within 24 to 48 hours, cross-checking verified comparable sales in the immediate locality.'
+      },
+      {
+        step: 3,
+        title: 'OMV/FSV Sign-Off & Direct Dispatch',
+        desc: 'Applying Central Bank of Kenya lending thresholds, we compute Open Market Value and Forced Sale Value, seal the report, and dispatch secure copies directly to credit officers.'
+      }
     ],
     industriesServed: ['Financial Institutions', 'Private Investors'],
     faqs: [
@@ -336,15 +486,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: false,
     shortDesc: 'Accurate Reinstatement Cost Assessment to eliminate under-insurance or over-insurance premiums.',
-    fullDesc: 'We assess the full reinstatement value of buildings, plant, and machinery, incorporating current replacement construction costs, demolition fees, professional fees, and inflation provisions.',
+    fullDesc: 'We assess the true Reinstatement Cost of buildings, specialized installations, plant, and machinery so property owners and corporate risk managers secure accurate insurance cover without Average Clause exposure or inflated premiums.',
+    overviewParagraphs: [
+      'Unlike market value, insurance valuation reflects the full cost to rebuild or replace an asset new—factoring current Joint Building Council (JBC) material and labor rates, site clearance, demolition, and professional fees.',
+      'Our certified Insurance Valuation Certificates are recognized by Kenya’s major insurance underwriters and brokers across commercial, hospital, hospitality, and manufacturing portfolios.'
+    ],
     iconName: 'ShieldAlert',
     image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Prevents Average Clause penalties during claims', 'Optimizes premium payments', 'Considers current material & labor costs', 'Approved by leading insurance underwriters'],
     process: [
-      { step: 1, title: 'Structural & Machinery Audit', desc: 'Detailed volumetric measuring and specification audit.' },
-      { step: 2, title: 'Reinstatement Cost Estimation', desc: 'Applying current Joint Building Council (JBC) construction rates.' },
-      { step: 3, title: 'Demolition & Professional Fees Addition', desc: 'Factoring architectural, legal, and debris removal costs.' },
-      { step: 4, title: 'Insurance Valuation Certificate', desc: 'Final certified report for underwriter placement.' }
+      {
+        step: 1,
+        title: 'Volumetric & Plant Specification Audit',
+        desc: 'We conduct detailed on-site building measurements, structural material assessments, MEP installation checks, and machinery inventories across insured premises.'
+      },
+      {
+        step: 2,
+        title: 'Reinstatement Cost Modeling',
+        desc: 'Using current Joint Building Council (JBC) construction rates, import parity equipment costs, demolition allowances, and statutory professional fees, we calculate true rebuild value.'
+      },
+      {
+        step: 3,
+        title: 'Underwriter Certificate & Premium Fit',
+        desc: 'We issue a sealed Insurance Valuation Certificate organized by asset class so your broker and underwriter eliminate Average Clause penalties while optimizing annual premiums.'
+      }
     ],
     industriesServed: ['Insurance', 'Corporate Organizations', 'Hospitals', 'Manufacturing'],
     faqs: [
@@ -357,15 +522,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Valuation',
     popular: false,
     shortDesc: 'Valuation for government land acquisition, road reserves, pipelines, and infrastructure expansion projects.',
-    fullDesc: 'We protect property owners\' rights during compulsory land acquisition by the National Land Commission (NLC) or government agencies, ensuring full replacement cost, disturbance allowances, and loss of business income calculation under Article 40 of the Kenyan Constitution.',
+    fullDesc: 'We protect landowners, businesses, and institutional property holders affected by compulsory land acquisition by the National Land Commission (NLC), Kenya National Highways Authority (KeNHA), KETRACO, or county governments.',
+    overviewParagraphs: [
+      'Grounded in Article 40 of the Constitution of Kenya and the Land Act, our independent valuations ensure full and just compensation covering land, permanent structures, unexhausted improvements, crops, and trees.',
+      'We further compute statutory 15% disturbance allowances, relocation expenses, and loss of business income or goodwill, and provide expert witness defense at NLC hearings and the Environment and Land Court.'
+    ],
     iconName: 'Scale',
     image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Constitutional protections under Article 40', 'Disturbance allowance calculation (15% statutory addition)', 'Loss of business goodwill and relocation cost inclusion', 'Expert witness representation at the Environment and Land Court (ELC)'],
     process: [
-      { step: 1, title: 'NLC Gazette Review', desc: 'Verifying compulsory acquisition notice and affected parcel coordinates.' },
-      { step: 2, title: 'Comprehensive Asset Inspection', desc: 'Valuing land, permanent structures, unexhausted improvements, and crops.' },
-      { step: 3, title: 'Disturbance & Income Loss Audit', desc: 'Computing business interruption costs.' },
-      { step: 4, title: 'Representation at NLC Inquiries', desc: 'Defending the valuation claim during formal hearings.' }
+      {
+        step: 1,
+        title: 'Gazette Notice & Corridor Verification',
+        desc: 'We review National Land Commission (NLC) or acquiring-authority gazette notices, trace affected parcel coordinates, and verify total acquired versus severed acreage under Article 40.'
+      },
+      {
+        step: 2,
+        title: 'Asset, Improvement & Loss Audit',
+        desc: 'Our valuers inspect land, buildings, crops, business interruption impacts, relocation expenses, and the statutory 15% disturbance allowance to establish a complete compensation claim.'
+      },
+      {
+        step: 3,
+        title: 'NLC Inquiry & Tribunal Defense',
+        desc: 'We compile a court-defensible compensation claim report and represent landowners as expert witnesses during NLC valuation inquiries and Land Acquisition Tribunal or ELC proceedings.'
+      }
     ],
     industriesServed: ['Private Investors', 'Government', 'Law Firms', 'Agriculture'],
     faqs: [
@@ -378,15 +558,30 @@ export const CORE_SERVICES: ServiceItem[] = [
     category: 'Management',
     popular: false,
     shortDesc: 'Professional marketing, buyer representation, and seamless sales/leasing transactions.',
-    fullDesc: 'Amor Valuers offers high-integrity real estate agency services for prime commercial office space, industrial warehouses, luxury residential developments, and strategic agricultural land holdings.',
+    fullDesc: 'Amor Valuers Limited delivers high-integrity real estate agency and corporate brokerage services for prime commercial office suites, industrial warehouses, residential developments, and strategic land parcels across Kenya.',
+    overviewParagraphs: [
+      'Unlike speculative brokers, every listing and acquisition mandate we undertake is anchored in real valuation evidence and rigorous title verification so buyers and sellers transact at fair, transparent market terms.',
+      'Operating in full compliance with the Estate Agents Act Cap 533, we handle buyer/tenant vetting, structured negotiations, and seamless coordination with conveyancing advocates through to closing.'
+    ],
     iconName: 'Key',
     image: 'https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?q=80&w=1200&auto=format&fit=crop',
     benefits: ['Rigorous buyer/seller vetting', 'Market-reflective pricing grounded in valuation data', 'Comprehensive marketing outreach', 'Full legal document management'],
     process: [
-      { step: 1, title: 'Property Listing & Valuation Alignment', desc: 'Setting realistic market pricing.' },
-      { step: 2, title: 'Multi-Channel Marketing', desc: 'Targeting institutional and high-net-worth buyers.' },
-      { step: 3, title: 'Vetted Showings & Offers', desc: 'Managing negotiations and intent letters.' },
-      { step: 4, title: 'Closing & Conveyance Support', desc: 'Working with advocates for smooth transfer.' }
+      {
+        step: 1,
+        title: 'Valuation-Backed Pricing & Positioning',
+        desc: 'We benchmark asking sale or lease rates against live market comparables, verify title readiness, and package verified property dossiers for serious institutional and private counterparties.'
+      },
+      {
+        step: 2,
+        title: 'Targeted Outreach & Counterparty Vetting',
+        desc: 'We market listings across corporate, institutional, and high-net-worth buyer networks while pre-qualifying prospective purchasers or commercial tenants before scheduling private viewings.'
+      },
+      {
+        step: 3,
+        title: 'Negotiation & Conveyancing Closure',
+        desc: 'We structure transparent letters of offer, negotiate commercial terms in line with Cap 533 guidelines, and coordinate closely with conveyancing advocates to complete transfer or lease execution.'
+      }
     ],
     industriesServed: ['Developers', 'Private Investors', 'Corporate Organizations'],
     faqs: [

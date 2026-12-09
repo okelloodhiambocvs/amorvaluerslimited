@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Building2, Cpu, Compass, Building, Leaf, ShieldCheck,
   Users, TrendingUp, QrCode, Home, ShieldAlert, Scale,
-  Key, Calculator, ArrowLeft, ArrowRight
+  Key, ClipboardCheck, Calculator, ArrowLeft, ArrowRight
 } from 'lucide-react';
 import { CORE_SERVICES } from '../data/companyData';
 import { PageRoute } from '../types';
@@ -68,7 +68,13 @@ export const Services: React.FC<ServicesProps> = ({
     ? CORE_SERVICES
     : CORE_SERVICES.filter(s => s.category === selectedCategory);
 
-  // Dedicated Single-Service View (when a specific service is opened)
+  const workflowStepStyles = [
+    { Icon: ClipboardCheck, iconColor: 'text-[#EE6B6E]' },
+    { Icon: Compass, iconColor: 'text-[#F59E0B]' },
+    { Icon: ShieldCheck, iconColor: 'text-[#14B8A6]' }
+  ];
+
+  // Dedicated Single-Service View
   if (activeService) {
     const ServiceIcon = getServiceIcon(activeService.iconName);
 
@@ -102,37 +108,118 @@ export const Services: React.FC<ServicesProps> = ({
           </div>
         </section>
 
-        {/* 1. About This Service */}
+        {/* 1. Consolidated Overview: About This Service */}
         <section className="bg-white py-8 lg:py-10">
-          <div className="max-w-7xl mx-auto px-4 lg:px-8 max-w-4xl space-y-3">
-            <h2 className="text-2xl font-heading font-normal text-[#01465A]">
-              About {activeService.title}
-            </h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-              {activeService.fullDesc}
-            </p>
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-8 space-y-4">
+              <h2 className="text-2xl sm:text-3xl font-heading font-normal text-[#01465A]">
+                About {activeService.title}
+              </h2>
+              <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+                {activeService.fullDesc}
+              </p>
+              {activeService.overviewParagraphs?.map((para, idx) => (
+                <p key={idx} className="text-slate-600 text-base leading-relaxed">
+                  {para}
+                </p>
+              ))}
+            </div>
+
+            <div className="lg:col-span-4 bg-slate-50/90 p-6 rounded-2xl space-y-4">
+              <h3 className="text-lg font-heading font-semibold text-[#01465A]">
+                Key Deliverables & Scope
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                {activeService.benefits.map((benefit, idx) => (
+                  <li key={idx}>{benefit}</li>
+                ))}
+              </ul>
+              <div className="pt-2 text-sm text-slate-600">
+                <span className="font-semibold text-[#01465A]">Primary Sectors: </span>
+                {activeService.industriesServed.join(' · ')}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 2. How We Deliver This Service */}
-        <section className="bg-slate-50/80 py-8 lg:py-10">
-          <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-5">
-            <h2 className="text-2xl font-heading font-normal text-[#01465A]">
-              How We Deliver This Service
-            </h2>
+        {/* 2. Delivery Workflow Section */}
+        <section className="bg-white">
+          {/* Top multi-color accent bar */}
+          <div className="grid grid-cols-6 h-1.5 w-full" aria-hidden="true">
+            <div className="bg-[#EE6B6E]" />
+            <div className="bg-[#F59E0B]" />
+            <div className="bg-[#3B82F6]" />
+            <div className="bg-[#8B5CF6]" />
+            <div className="bg-[#01465A]" />
+            <div className="bg-[#14B8A6]" />
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {activeService.process.map((p) => (
-                <div key={p.step} className="bg-white p-5 rounded-md shadow-xs space-y-2">
-                  <div className="text-sm font-semibold text-[#01465A] tabular-nums">
-                    0{p.step}. {p.title}
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {p.desc}
-                  </p>
-                </div>
-              ))}
+          {/* Centered Title & Subtitle */}
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-10 text-center space-y-2">
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold uppercase tracking-wide text-[#01465A]">
+              HOW WE DELIVER
+            </h2>
+            <p className="text-slate-500 text-base sm:text-lg max-w-2xl mx-auto">
+              Structured <span className="text-[#01465A] font-medium">three-stage execution</span> tailored to every brief
+            </p>
+          </div>
+
+          {/* Desktop View: Full-bleed dark band + aligned white descriptions below */}
+          <div className="hidden md:block">
+            <div className="bg-[#2B2E3D] text-white">
+              <div className="max-w-6xl mx-auto px-4 lg:px-8 grid grid-cols-3">
+                {activeService.process.map((phase, idx) => {
+                  const { Icon, iconColor } = workflowStepStyles[idx % workflowStepStyles.length];
+                  return (
+                    <div
+                      key={phase.step}
+                      className={`px-6 py-9 text-center flex flex-col items-center justify-center space-y-4 ${
+                        idx < activeService.process.length - 1 ? 'border-r border-white/15' : ''
+                      }`}
+                    >
+                      <Icon className={`w-11 h-11 ${iconColor}`} strokeWidth={1.75} />
+                      <h3 className="text-base lg:text-lg font-heading font-medium uppercase tracking-wide text-white leading-snug max-w-[230px]">
+                        {phase.title}
+                      </h3>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
+
+            <div className="bg-white">
+              <div className="max-w-6xl mx-auto px-4 lg:px-8 grid grid-cols-3">
+                {activeService.process.map((phase) => (
+                  <div key={phase.step} className="px-6 py-7 text-center">
+                    <p className="text-slate-600 text-sm leading-relaxed max-w-xs mx-auto">
+                      {phase.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile View: Paired step dark header + white description */}
+          <div className="md:hidden space-y-4 px-4 pb-6">
+            {activeService.process.map((phase, idx) => {
+              const { Icon, iconColor } = workflowStepStyles[idx % workflowStepStyles.length];
+              return (
+                <div key={phase.step} className="overflow-hidden border border-slate-100">
+                  <div className="bg-[#2B2E3D] px-6 py-6 text-center flex flex-col items-center space-y-3">
+                    <Icon className={`w-10 h-10 ${iconColor}`} strokeWidth={1.75} />
+                    <h3 className="text-base font-heading font-medium uppercase tracking-wide text-white leading-snug">
+                      {phase.title}
+                    </h3>
+                  </div>
+                  <div className="bg-white px-6 py-5 text-center">
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {phase.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -162,7 +249,7 @@ export const Services: React.FC<ServicesProps> = ({
     );
   }
 
-  // Services Directory View (when visiting /services without a specific service selected)
+  // Services Directory View
   return (
     <div className="bg-white animate-fade-in">
       <SEOHead
@@ -177,7 +264,7 @@ export const Services: React.FC<ServicesProps> = ({
             Valuation, Advisory & Environmental Services
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Select any service below to view its scope, delivery methodology, and request a quotation.
+            Select any service below to view its consolidated scope, unique delivery plan, and request a quotation.
           </p>
         </div>
       </section>

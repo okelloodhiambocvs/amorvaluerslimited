@@ -14,6 +14,7 @@ export interface ServiceItem {
   category: 'Valuation' | 'Consultancy' | 'Management' | 'Environmental' | 'Advisory';
   shortDesc: string;
   fullDesc: string;
+  overviewParagraphs?: string[];
   iconName: string;
   image: string;
   benefits: string[];

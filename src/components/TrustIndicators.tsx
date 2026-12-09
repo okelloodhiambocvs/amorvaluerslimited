@@ -1,130 +1,78 @@
 import React from 'react';
-import { ShieldCheck, Award, Globe, Leaf, Landmark, MapPin } from 'lucide-react';
 
 export const TrustIndicators: React.FC = () => {
   const trustItems = [
     {
-      num: '01',
-      title: 'Valuers Registration Board (VRB)',
-      subtitle: 'Valuers Act Cap 532 Registered',
-      desc: 'Full regulatory compliance and licensed practicing certificates under the Laws of Kenya.',
-      color: '#01465A',
-      Icon: ShieldCheck
+      code: 'VRB · Cap 532',
+      title: 'Valuers Registration Board',
+      desc: 'Full statutory registration and active practicing certificates under the Laws of Kenya.'
     },
     {
-      num: '02',
-      title: 'Institution of Surveyors of Kenya (ISK)',
-      subtitle: 'Corporate Member Firm',
-      desc: 'Adherence to ISK Professional Code of Conduct, Ethics, and Continuous Professional Development.',
-      color: '#C68B0A',
-      Icon: Award
+      code: 'ISK · VEMS Chapter',
+      title: 'Institution of Surveyors of Kenya',
+      desc: 'Corporate member firm bound by the ISK Code of Conduct, Ethics, and professional oversight.'
     },
     {
-      num: '03',
-      title: 'International Valuation Standards (IVS)',
-      subtitle: 'Global Valuation Governance',
-      desc: 'Methodologies prepared in accordance with IVSC, RICS Red Book, and IFRS 16 guidelines.',
-      color: '#0A6C82',
-      Icon: Globe
+      code: 'IVSC · RICS · IFRS 16',
+      title: 'International Valuation Standards',
+      desc: 'Valuation modeling aligned with global IVS, RICS Red Book, and balance-sheet reporting norms.'
     },
     {
-      num: '04',
+      code: 'NEMA · EMCA Cap 387',
       title: 'NEMA Certified Lead Experts',
-      subtitle: 'EMCA Cap 387 Environmental Practice',
-      desc: 'Licensed environmental experts for ESIA, RAP studies, and strategic environmental audits.',
-      color: '#01465A',
-      Icon: Leaf
+      desc: 'Accredited environmental experts for statutory EIA studies, audits, and social safeguards.'
     },
     {
-      num: '05',
+      code: 'Tier-1 Lending Panels',
       title: 'Empanelled Banking Partners',
-      subtitle: 'Major Commercial Bank Approval',
-      desc: 'Trusted valuation provider for leading financial institutions, SACCOs, and credit committees.',
-      color: '#C68B0A',
-      Icon: Landmark
+      desc: 'Approved valuation panel member for commercial banks, mortgage lenders, and SACCO credit committees.'
     },
     {
-      num: '06',
-      title: 'Nationwide 47-County Presence',
-      subtitle: 'Nairobi, Kisumu, Eldoret & Mombasa',
-      desc: 'Rapid physical deployment across urban and rural counties with zero mobilization latency.',
-      color: '#0A6C82',
-      Icon: MapPin
+      code: '4 Regional Hubs',
+      title: 'Nationwide 47-County Coverage',
+      desc: 'Operational offices in Nairobi, Kisumu, Eldoret, and Mombasa for rapid nationwide deployment.'
     }
   ];
 
   return (
-    <section className="py-8 lg:py-10 bg-slate-50/70">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
-        <div className="max-w-3xl space-y-2">
-          <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#01465A]">
+    <section className="py-10 lg:py-12 bg-slate-50/80">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left Editorial Anchor */}
+        <div className="lg:col-span-5 space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#C68B0A]">
+            Statutory & Global Governance
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#01465A] leading-tight">
             Built on Uncompromising Regulatory Standards & Trust
           </h2>
-          <p className="text-slate-600 text-base">
-            Every valuation and advisory report issued by Amor Valuers Limited complies strictly with statutory acts, international valuation benchmarks, and environmental standards.
+          <p className="text-slate-600 text-base leading-relaxed">
+            Every valuation and advisory dossier issued by Amor Valuers Limited undergoes dual-tier peer review and complies strictly with Kenyan statutes, international valuation benchmarks, and environmental legislation.
           </p>
+
+          <div className="pt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-medium text-[#01465A]">
+            <span>Valuers Act Cap 532</span>
+            <span aria-hidden="true" className="text-[#C68B0A]">·</span>
+            <span>EMCA Cap 387</span>
+            <span aria-hidden="true" className="text-[#C68B0A]">·</span>
+            <span>IVSC Standards</span>
+          </div>
         </div>
 
-        {/* Creative Mirrored Flowchart-Inspired Cards (Top-Left Curved Tab + Bottom-Left Frame) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {trustItems.map((item) => {
-            const IconComponent = item.Icon;
-            return (
-              <div
-                key={item.num}
-                className="relative rounded-2xl p-1 pl-3 pb-1.5 shadow-sm flex flex-col"
-                style={{ backgroundColor: item.color }}
-              >
-                <div className="relative bg-white rounded-xl p-5 flex-1 flex flex-col overflow-hidden">
-                  {/* Curved Top-Left Colored Tab */}
-                  <svg
-                    viewBox="0 0 112 68"
-                    className="absolute -top-0.5 -left-0.5 w-24 h-14 pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M 0 0 L 112 0 C 96 0 86 18 68 26 C 42 36 34 68 0 68 Z"
-                      fill={item.color}
-                    />
-                  </svg>
-
-                  {/* Outlined Numeral inside Top-Left Tab */}
-                  <span
-                    className="absolute top-2 left-3 text-2xl font-extrabold tracking-tight leading-none select-none pointer-events-none tabular-nums"
-                    style={{
-                      WebkitTextStroke: '1.35px #FFFFFF',
-                      color: 'transparent'
-                    }}
-                  >
-                    {item.num}
-                  </span>
-
-                  {/* Top-Right Icon */}
-                  <div className="h-10 flex items-start justify-end">
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center border"
-                      style={{ borderColor: `${item.color}40`, color: item.color }}
-                    >
-                      <IconComponent className="w-4 h-4" />
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="space-y-1 pt-2">
-                    <h3 className="text-lg font-heading font-semibold text-[#01465A] leading-snug">
-                      {item.title}
-                    </h3>
-                    <div className="text-sm font-medium text-[#C68B0A]">
-                      {item.subtitle}
-                    </div>
-                    <p className="text-sm text-slate-600 leading-relaxed pt-0.5">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
+        {/* Right Architectural Index Grid (Distinct from the flowchart below) */}
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+          {trustItems.map((item, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#C68B0A]">
+                {item.code}
               </div>
-            );
-          })}
+              <h3 className="text-lg font-heading font-semibold text-[#01465A] leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
