@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Landmark, Building, MapPin, Shield, Scale, HardHat,
   Globe, Activity, Compass, ArrowRight, X
@@ -11,6 +11,8 @@ interface IndustriesHoneycombProps {
   onOpenValuationModal: () => void;
   heading?: string;
   subtitle?: string;
+  initialSelectedId?: string;
+  showAllProfilesLink?: boolean;
 }
 
 interface HexSlot {
@@ -50,9 +52,15 @@ export const IndustriesHoneycomb: React.FC<IndustriesHoneycombProps> = ({
   onNavigate,
   onOpenValuationModal,
   heading = 'INDUSTRIES WE SERVE',
-  subtitle = 'Select any sector hexagon below to view deliverables and institutional experience.'
+  subtitle = 'Select any sector hexagon below to view deliverables and institutional experience.',
+  initialSelectedId,
+  showAllProfilesLink = true
 }) => {
-  const [selectedIndustryId, setSelectedIndustryId] = useState<string | null>(null);
+  const [selectedIndustryId, setSelectedIndustryId] = useState<string | null>(initialSelectedId || null);
+
+  useEffect(() => {
+    setSelectedIndustryId(initialSelectedId || null);
+  }, [initialSelectedId]);
 
   const slots: HexSlot[] = [
     ...INDUSTRIES.map((ind) => {
@@ -111,13 +119,15 @@ export const IndustriesHoneycomb: React.FC<IndustriesHoneycombProps> = ({
             </p>
           )}
         </div>
-        <button
-          onClick={() => onNavigate('industries')}
-          className="text-sm font-medium text-[#01465A] hover:text-[#C68B0A] hover:underline inline-flex items-center gap-1 whitespace-nowrap self-start sm:self-auto"
-        >
-          <span>View Full Industry Profiles</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        {showAllProfilesLink && (
+          <button
+            onClick={() => onNavigate('industries')}
+            className="text-sm font-medium text-[#01465A] hover:text-[#C68B0A] hover:underline inline-flex items-center gap-1 whitespace-nowrap self-start sm:self-auto"
+          >
+            <span>View Full Industry Profiles</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       {/* Desktop 1-2-3-2-1 Honeycomb Cluster */}
@@ -226,10 +236,14 @@ export const IndustriesHoneycomb: React.FC<IndustriesHoneycombProps> = ({
 
           <div className="pt-1 flex flex-wrap items-center gap-4">
             <button
-              onClick={() => onNavigate('industries', selectedIndustry.id)}
+              onClick={() =>
+                showAllProfilesLink
+                  ? onNavigate('industries', selectedIndustry.id)
+                  : onNavigate('services')
+              }
               className="text-xs sm:text-sm font-medium text-[#01465A] hover:text-[#C68B0A] inline-flex items-center gap-1 transition-colors"
             >
-              <span>Full Sector Profile</span>
+              <span>{showAllProfilesLink ? 'Full Sector Profile' : 'Explore Associated Services'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
