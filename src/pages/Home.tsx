@@ -136,22 +136,22 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
             {CORE_SERVICES.slice(0, 8).map((service) => (
               <div
                 key={service.id}
-                className="bg-white/8 px-4 py-3.5 rounded-md flex flex-col justify-between gap-2"
+                className="bg-white/8 px-3 py-3 rounded-md flex flex-col justify-between gap-1.5"
               >
-                <h3 className="text-base sm:text-lg font-heading font-normal text-white leading-snug">
+                <h3 className="text-[11px] sm:text-xs xl:text-[11px] font-heading font-medium text-white leading-snug whitespace-nowrap">
                   {service.title}
                 </h3>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <button
                     onClick={() => onNavigate('services', service.id)}
                     aria-label={`View details for ${service.title}`}
                     title="View details"
-                    className="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white hover:text-[#F6C453] inline-flex items-center justify-center transition-colors"
+                    className="p-0.5 text-slate-200 hover:text-[#F6C453] inline-flex items-center justify-center transition-colors"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
@@ -159,7 +159,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
                     onClick={onOpenValuationModal}
                     aria-label={`Request quotation for ${service.title}`}
                     title="Request quotation"
-                    className="w-8 h-8 rounded-md bg-[#C68B0A] hover:bg-[#a87508] text-white inline-flex items-center justify-center transition-colors"
+                    className="p-0.5 text-[#F6C453] hover:text-white inline-flex items-center justify-center transition-colors"
                   >
                     <Calculator className="w-4 h-4" />
                   </button>
