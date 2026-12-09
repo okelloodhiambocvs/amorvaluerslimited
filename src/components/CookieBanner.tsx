@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, X, Check } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export const CookieBanner: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -20,30 +20,27 @@ export const CookieBanner: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-50 bg-[#083238] text-white p-5 rounded-2xl shadow-2xl border border-[#C9A227]/30 animate-fade-in-up">
-      <div className="flex items-start justify-between">
-        <div className="flex items-center space-x-2">
-          <ShieldCheck className="w-5 h-5 text-[#C9A227]" />
-          <h4 className="text-sm font-heading font-normal">Data Protection & Privacy Notice</h4>
-        </div>
+    <div className="fixed bottom-16 left-4 right-4 md:left-4 md:right-auto md:max-w-sm z-40 bg-white text-slate-800 p-4 shadow-xl border border-slate-200 border-t-2 border-t-[#054457] animate-fade-in-up">
+      <div className="flex items-start justify-between gap-2">
+        <h4 className="text-xs font-semibold text-[#054457]">Data Protection & Privacy Notice</h4>
         <button
           onClick={() => setIsVisible(false)}
-          className="text-slate-400 hover:text-white transition-colors"
+          className="text-slate-400 hover:text-slate-700 transition-colors"
           title="Dismiss"
+          aria-label="Dismiss cookie notice"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
-      <p className="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
-        Amor Valuers Limited uses necessary cookies and analytics under the Kenya Data Protection Act 2019 to enhance site performance, security, and user experience.
+      <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+        Amor Valuers Limited uses necessary cookies under the Kenya Data Protection Act 2019 to improve site performance and security.
       </p>
-      <div className="mt-4 flex items-center justify-end space-x-2">
+      <div className="mt-3 flex items-center justify-end">
         <button
           onClick={handleAccept}
-          className="px-4 py-2 bg-[#0B5C66] hover:bg-[#084850] text-white font-mono font-medium text-xs rounded-xl flex items-center space-x-1 shadow-md transition-colors border border-[#C9A227]/30"
+          className="px-3.5 py-1.5 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md transition-colors"
         >
-          <Check className="w-3.5 h-3.5 text-[#C9A227]" />
-          <span>Accept & Continue</span>
+          Accept
         </button>
       </div>
     </div>

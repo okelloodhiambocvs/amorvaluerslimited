@@ -1,83 +1,126 @@
 import React from 'react';
-import { ShieldCheck, Award, FileCheck, CheckCircle2, Building2, MapPin, Scale, Lock } from 'lucide-react';
+import { ShieldCheck, Award, Globe, Leaf, Landmark, MapPin } from 'lucide-react';
 
 export const TrustIndicators: React.FC = () => {
   const trustItems = [
     {
+      num: '01',
       title: 'Valuers Registration Board (VRB)',
       subtitle: 'Valuers Act Cap 532 Registered',
       desc: 'Full regulatory compliance and licensed practicing certificates under the Laws of Kenya.',
-      icon: Award
+      color: '#01465A',
+      Icon: ShieldCheck
     },
     {
+      num: '02',
       title: 'Institution of Surveyors of Kenya (ISK)',
       subtitle: 'Corporate Member Firm',
       desc: 'Adherence to ISK Professional Code of Conduct, Ethics, and Continuous Professional Development.',
-      icon: ShieldCheck
+      color: '#C68B0A',
+      Icon: Award
     },
     {
+      num: '03',
       title: 'International Valuation Standards (IVS)',
       subtitle: 'Global Valuation Governance',
       desc: 'Methodologies prepared in accordance with IVSC, RICS Red Book, and IFRS 16 guidelines.',
-      icon: Scale
+      color: '#0A6C82',
+      Icon: Globe
     },
     {
+      num: '04',
       title: 'NEMA Certified Lead Experts',
       subtitle: 'EMCA Cap 387 Environmental Practice',
       desc: 'Licensed environmental experts for ESIA, RAP studies, and strategic environmental audits.',
-      icon: FileCheck
+      color: '#01465A',
+      Icon: Leaf
     },
     {
+      num: '05',
       title: 'Empanelled Banking Partners',
       subtitle: 'Major Commercial Bank Approval',
       desc: 'Trusted valuation provider for leading financial institutions, SACCOs, and credit committees.',
-      icon: Building2
+      color: '#C68B0A',
+      Icon: Landmark
     },
     {
+      num: '06',
       title: 'Nationwide 47-County Presence',
       subtitle: 'Nairobi, Kisumu, Eldoret & Mombasa',
       desc: 'Rapid physical deployment across urban and rural counties with zero mobilization latency.',
-      icon: MapPin
+      color: '#0A6C82',
+      Icon: MapPin
     }
   ];
 
   return (
-    <section className="bg-slate-50 py-12 lg:py-16 border-y border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
-        <div className="text-center space-y-2 max-w-3xl mx-auto">
-          <div className="inline-flex items-center space-x-2 text-[#0B5C66] text-xs font-mono font-medium uppercase tracking-wider bg-[#0B5C66]/10 px-3 py-1 rounded-full">
-            <Lock className="w-3.5 h-3.5 text-[#C9A227]" />
-            <span>Regulatory & Accreditation Framework</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-heading font-normal text-[#083238]">
+    <section className="py-8 lg:py-10 bg-slate-50/70">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-6">
+        <div className="max-w-3xl space-y-2">
+          <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#01465A]">
             Built on Uncompromising Regulatory Standards & Trust
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm">
+          <p className="text-slate-600 text-base">
             Every valuation and advisory report issued by Amor Valuers Limited complies strictly with statutory acts, international valuation benchmarks, and environmental standards.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {trustItems.map((item, idx) => {
-            const Icon = item.icon;
+        {/* Creative Mirrored Flowchart-Inspired Cards (Top-Left Curved Tab + Bottom-Left Frame) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {trustItems.map((item) => {
+            const IconComponent = item.Icon;
             return (
               <div
-                key={idx}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 hover:border-[#C9A227]/50 hover:shadow-md transition-all flex items-start space-x-4"
+                key={item.num}
+                className="relative rounded-2xl p-1 pl-3 pb-1.5 shadow-sm flex flex-col"
+                style={{ backgroundColor: item.color }}
               >
-                <div className="p-3 rounded-xl bg-[#083238] text-[#C9A227] shrink-0 shadow-sm">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-heading font-normal text-[#083238]">
-                    {item.title}
-                  </h3>
-                  <div className="text-[11px] font-mono font-medium text-[#0B5C66]">
-                    {item.subtitle}
+                <div className="relative bg-white rounded-xl p-5 flex-1 flex flex-col overflow-hidden">
+                  {/* Curved Top-Left Colored Tab */}
+                  <svg
+                    viewBox="0 0 112 68"
+                    className="absolute -top-0.5 -left-0.5 w-24 h-14 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M 0 0 L 112 0 C 96 0 86 18 68 26 C 42 36 34 68 0 68 Z"
+                      fill={item.color}
+                    />
+                  </svg>
+
+                  {/* Outlined Numeral inside Top-Left Tab */}
+                  <span
+                    className="absolute top-2 left-3 text-2xl font-extrabold tracking-tight leading-none select-none pointer-events-none tabular-nums"
+                    style={{
+                      WebkitTextStroke: '1.35px #FFFFFF',
+                      color: 'transparent'
+                    }}
+                  >
+                    {item.num}
+                  </span>
+
+                  {/* Top-Right Icon */}
+                  <div className="h-10 flex items-start justify-end">
+                    <div
+                      className="w-8 h-8 rounded-full flex items-center justify-center border"
+                      style={{ borderColor: `${item.color}40`, color: item.color }}
+                    >
+                      <IconComponent className="w-4 h-4" />
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed pt-1">
-                    {item.desc}
-                  </p>
+
+                  {/* Card Content */}
+                  <div className="space-y-1 pt-2">
+                    <h3 className="text-lg font-heading font-semibold text-[#01465A] leading-snug">
+                      {item.title}
+                    </h3>
+                    <div className="text-sm font-medium text-[#C68B0A]">
+                      {item.subtitle}
+                    </div>
+                    <p className="text-sm text-slate-600 leading-relaxed pt-0.5">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
               </div>
             );

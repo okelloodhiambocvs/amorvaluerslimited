@@ -17,9 +17,9 @@ export const ReadingProgressBar: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-1 z-50 pointer-events-none bg-slate-200/20">
+    <div className="fixed top-0 left-0 right-0 h-0.5 z-50 pointer-events-none bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-[#0B5C66] via-[#C9A227] to-[#083238] transition-all duration-150 ease-out"
+        className="h-full bg-[#054457] transition-all duration-150 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, FileCode, Check, Copy } from 'lucide-react';
+import { X, Check, Copy } from 'lucide-react';
 import { PageRoute } from '../types';
 
 interface SitemapModalProps {
@@ -8,7 +8,7 @@ interface SitemapModalProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-export const SitemapModal: React.FC<SitemapModalProps> = ({ isOpen, onClose, onNavigate }) => {
+export const SitemapModal: React.FC<SitemapModalProps> = ({ isOpen, onClose }) => {
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -66,39 +66,40 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({ isOpen, onClose, onN
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-100 my-auto">
-        <div className="bg-[#083238] text-white p-5 flex items-center justify-between border-b-2 border-[#C9A227]">
-          <div className="flex items-center space-x-2">
-            <FileCode className="w-5 h-5 text-[#C9A227]" />
-            <h3 className="text-base font-heading font-normal">XML Sitemap Index (SEO)</h3>
-          </div>
-          <button onClick={onClose} className="p-1.5 text-slate-300 hover:text-white rounded-lg">
-            <X className="w-5 h-5" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white w-full max-w-2xl shadow-2xl overflow-hidden border border-slate-200 my-auto">
+        <div className="bg-[#054457] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#C68B0A]">
+          <h3 className="text-base font-heading font-normal">XML Sitemap Index</h3>
+          <button
+            onClick={onClose}
+            className="p-1 text-slate-200 hover:text-white rounded-md"
+            aria-label="Close sitemap"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 max-h-[60vh] overflow-y-auto space-y-4">
-          <p className="text-xs text-slate-600 font-sans">
-            Below is the valid XML Sitemap structure generated for Amor Valuers Limited search engine indexing (Google, Bing, Yandex).
+          <p className="text-xs text-slate-600">
+            XML Sitemap structure for Amor Valuers Limited search engine indexing.
           </p>
 
-          <div className="relative bg-slate-900 text-slate-200 p-4 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800">
+          <div className="relative bg-slate-900 text-slate-200 p-4 rounded-md text-xs font-mono overflow-x-auto">
             <button
               onClick={handleCopy}
-              className="absolute top-3 right-3 px-3 py-1.5 bg-[#0B5C66] hover:bg-[#084850] text-white rounded-lg font-mono font-medium text-[11px] flex items-center gap-1 border border-[#C9A227]/30"
+              className="absolute top-3 right-3 px-3 py-1 bg-[#054457] hover:bg-[#043645] text-white rounded-md font-medium text-[11px] inline-flex items-center gap-1"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied XML' : 'Copy XML'}</span>
+              {copied ? <Check className="w-3 h-3 text-[#C68B0A]" /> : <Copy className="w-3 h-3" />}
+              <span>{copied ? 'Copied' : 'Copy XML'}</span>
             </button>
             <pre>{xmlSitemapContent}</pre>
           </div>
         </div>
 
-        <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-[#083238] hover:bg-[#0B5C66] text-white font-mono font-medium text-xs rounded-xl transition-colors"
+            className="px-4 py-1.5 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md transition-colors"
           >
             Close
           </button>

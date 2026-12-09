@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Phone, Mail, MapPin, Search, ChevronDown, Menu, X, 
-  ArrowRight, Clock, Award, FileText 
-} from 'lucide-react';
-import { COMPANY_DETAILS } from '../data/companyData';
+import { Phone, Mail, Search, ChevronDown, Menu, X } from 'lucide-react';
 import { PageRoute } from '../types';
 import { MegaMenu } from './MegaMenu';
 import { Logo } from './Logo';
@@ -23,191 +19,302 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showMegaMenu, setShowMegaMenu] = useState(false);
+  const [showAboutMenu, setShowAboutMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems: { label: string; route: PageRoute; hasMegaMenu?: boolean }[] = [
-    { label: 'Home', route: 'home' },
-    { label: 'About Us', route: 'about' },
-    { label: 'Services', route: 'services', hasMegaMenu: true },
-    { label: 'Industries', route: 'industries' },
+  const aboutSubItems: { label: string; route: PageRoute }[] = [
+    { label: 'About Amor Valuers', route: 'about' },
+    { label: 'Industries We Serve', route: 'industries' },
     { label: 'Why Choose Us', route: 'why-us' },
-    { label: 'Our Team', route: 'team' },
-    { label: 'Contact', route: 'contact' }
+    { label: 'Our Team', route: 'team' }
   ];
 
+  const isAboutSectionActive =
+    currentRoute === 'about' ||
+    currentRoute === 'industries' ||
+    currentRoute === 'why-us' ||
+    currentRoute === 'team';
+
   return (
-    <header className="sticky top-0 z-40 w-full bg-white shadow-md transition-all">
-      {/* Top Utility Bar in Deep Green */}
-      <div className="bg-[#083238] text-white text-xs border-b border-white/10 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-2 flex flex-wrap justify-between items-center">
-          <div className="flex items-center space-x-6 text-slate-300 font-mono">
-            <a href="tel:0710157145" className="flex items-center space-x-1.5 hover:text-[#C9A227] transition-colors">
-              <Phone className="w-3.5 h-3.5 text-[#C9A227]" />
-              <span className="font-semibold text-white">0710 157 145</span>
+    <header className="sticky top-0 z-40 w-full bg-white/75 backdrop-blur-lg backdrop-saturate-150 shadow-sm transition-all">
+      {/* Slim Top Utility Contact Bar in Brand Blue/Teal */}
+      <div className="bg-[#054457]/92 backdrop-blur-md text-white text-xs sm:text-sm hidden md:block">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-1.5 flex justify-between items-center">
+          <div className="flex items-center gap-6 text-slate-200">
+            <a href="tel:0710157145" className="inline-flex items-center gap-1.5 hover:text-[#C68B0A] transition-colors whitespace-nowrap">
+              <Phone className="w-3.5 h-3.5 text-[#C68B0A]" />
+              <span className="font-medium text-white">0710 157 145</span>
               <span className="text-slate-400">/</span>
               <span>0711 587 775</span>
             </a>
-            <a href="mailto:amorvaluersltd@gmail.com" className="flex items-center space-x-1.5 hover:text-[#C9A227] transition-colors">
-              <Mail className="w-3.5 h-3.5 text-[#C9A227]" />
+            <a href="mailto:amorvaluersltd@gmail.com" className="inline-flex items-center gap-1.5 hover:text-[#C68B0A] transition-colors whitespace-nowrap">
+              <Mail className="w-3.5 h-3.5 text-[#C68B0A]" />
               <span>amorvaluersltd@gmail.com</span>
             </a>
-            <div className="flex items-center space-x-1 text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span>Mon-Fri: 8AM–5PM | Sat: 9AM–1PM</span>
-            </div>
           </div>
 
-          <div className="flex items-center space-x-4 font-mono">
-            <div className="flex items-center space-x-1 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-[#C9A227]" />
-              <span className="text-slate-200 font-medium">Offices:</span>
-              <span className="text-white font-semibold">Nairobi • Kisumu • Eldoret • Mombasa</span>
-            </div>
+          <div className="text-slate-200 whitespace-nowrap">
+            Nairobi · Kisumu · Eldoret · Mombasa
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <div className={`transition-all ${isScrolled ? 'py-2.5' : 'py-3.5'} border-b border-slate-100`}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between">
-          
-          {/* Logo Component */}
+      <div className={`transition-all ${isScrolled ? 'py-1.5' : 'py-2.5'}`}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between gap-6">
+          {/* Larger Brand Logo matching Footer */}
           <button
-            onClick={() => onNavigate('home')}
-            className="text-left group focus:outline-none"
+            onClick={() => {
+              onNavigate('home');
+              setShowMegaMenu(false);
+              setShowAboutMenu(false);
+            }}
+            className="text-left focus:outline-none shrink-0"
+            aria-label="Amor Valuers Limited Home"
           >
-            <Logo variant="dark" size={isScrolled ? 'sm' : 'md'} />
+            <Logo size={isScrolled ? 'md' : 'lg'} />
           </button>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-1">
-            {navItems.map((item) => {
-              const isActive = currentRoute === item.route;
-              return (
-                <div
-                  key={item.route}
-                  className="relative group"
-                  onMouseEnter={() => item.hasMegaMenu && setShowMegaMenu(true)}
-                >
-                  <button
-                    onClick={() => {
-                      onNavigate(item.route);
-                      setShowMegaMenu(false);
-                    }}
-                    className={`px-3 py-2 text-xs font-mono font-medium uppercase tracking-wider rounded-lg transition-all flex items-center space-x-1 ${
-                      isActive
-                        ? 'text-[#0B5C66] bg-teal-50 font-bold'
-                        : 'text-slate-700 hover:text-[#083238] hover:bg-slate-50'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {item.hasMegaMenu && (
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showMegaMenu ? 'rotate-180' : ''}`} />
-                    )}
-                  </button>
+          {/* Desktop Navigation Links: Strictly Home, About Us, Services, Contact Us */}
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+            <button
+              onClick={() => {
+                onNavigate('home');
+                setShowMegaMenu(false);
+                setShowAboutMenu(false);
+              }}
+              className={`py-2 text-base font-medium transition-colors whitespace-nowrap shrink-0 ${
+                currentRoute === 'home'
+                  ? 'text-[#054457] font-semibold'
+                  : 'text-slate-700 hover:text-[#C68B0A]'
+              }`}
+            >
+              Home
+            </button>
+
+            {/* About Us Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setShowAboutMenu(true);
+                setShowMegaMenu(false);
+              }}
+              onMouseLeave={() => setShowAboutMenu(false)}
+            >
+              <button
+                onClick={() => {
+                  onNavigate('about');
+                  setShowAboutMenu(false);
+                }}
+                aria-expanded={showAboutMenu}
+                className={`py-2 text-base font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                  isAboutSectionActive
+                    ? 'text-[#054457] font-semibold'
+                    : 'text-slate-700 hover:text-[#C68B0A]'
+                }`}
+              >
+                <span>About Us</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showAboutMenu ? 'rotate-180' : ''}`} />
+              </button>
+
+              {showAboutMenu && (
+                <div className="absolute left-0 top-full pt-1 w-56 z-50">
+                  <div className="bg-white/90 backdrop-blur-lg shadow-lg py-2 rounded-md">
+                    {aboutSubItems.map((sub) => (
+                      <button
+                        key={sub.route}
+                        onClick={() => {
+                          onNavigate(sub.route);
+                          setShowAboutMenu(false);
+                        }}
+                        className={`w-full text-left px-4 py-2 text-sm font-medium transition-colors ${
+                          currentRoute === sub.route
+                            ? 'text-[#054457] bg-slate-50 font-semibold'
+                            : 'text-slate-700 hover:bg-slate-50 hover:text-[#054457]'
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              );
-            })}
+              )}
+            </div>
+
+            {/* Services MegaMenu Trigger */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setShowMegaMenu(true);
+                setShowAboutMenu(false);
+              }}
+            >
+              <button
+                onClick={() => {
+                  onNavigate('services');
+                  setShowMegaMenu(false);
+                }}
+                aria-expanded={showMegaMenu}
+                className={`py-2 text-base font-medium transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                  currentRoute === 'services'
+                    ? 'text-[#054457] font-semibold'
+                    : 'text-slate-700 hover:text-[#C68B0A]'
+                }`}
+              >
+                <span>Services</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showMegaMenu ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+
+            <button
+              onClick={() => {
+                onNavigate('contact');
+                setShowMegaMenu(false);
+                setShowAboutMenu(false);
+              }}
+              className={`py-2 text-base font-medium transition-colors whitespace-nowrap shrink-0 ${
+                currentRoute === 'contact'
+                  ? 'text-[#054457] font-semibold'
+                  : 'text-slate-700 hover:text-[#C68B0A]'
+              }`}
+            >
+              Contact Us
+            </button>
           </nav>
 
           {/* Header Action Buttons */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenSearch}
-              className="p-2.5 text-slate-600 hover:text-[#0B5C66] hover:bg-teal-50 rounded-xl transition-colors"
+              className="p-2 text-slate-600 hover:text-[#054457] hover:bg-slate-100 rounded-md transition-colors"
               title="Search Site"
+              aria-label="Search Site"
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-4 h-4" />
             </button>
 
             <button
               onClick={onOpenValuationModal}
-              className="hidden sm:flex items-center space-x-2 px-4 py-2.5 bg-[#083238] hover:bg-[#0B5C66] text-white font-mono font-medium text-xs uppercase tracking-wider rounded-xl shadow-md transition-colors border border-[#C9A227]/40"
+              className="hidden sm:inline-flex items-center px-3.5 py-2 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md transition-colors whitespace-nowrap shrink-0"
             >
-              <Award className="w-4 h-4 text-[#C9A227]" />
-              <span>Get Valuation</span>
+              Get Valuation
             </button>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2.5 text-slate-800 hover:bg-slate-100 rounded-xl transition-colors"
+              className="lg:hidden p-2 text-slate-800 hover:bg-slate-100 rounded-md transition-colors"
               title="Toggle Menu"
+              aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </div>
 
-      {/* Desktop Mega Menu Dropdown */}
+      {/* Desktop Services Mega Menu Dropdown */}
       {showMegaMenu && (
         <div onMouseLeave={() => setShowMegaMenu(false)}>
           <MegaMenu
             onNavigate={onNavigate}
             onClose={() => setShowMegaMenu(false)}
-            onRequestValuation={onOpenValuationModal}
           />
         </div>
       )}
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#083238] text-white border-t border-slate-800 animate-fade-in px-4 py-6 space-y-4">
-          <div className="space-y-1">
-            {navItems.map((item) => (
-              <button
-                key={item.route}
-                onClick={() => {
-                  onNavigate(item.route);
-                  setMobileMenuOpen(false);
-                }}
-                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider flex items-center justify-between ${
-                  currentRoute === item.route
-                    ? 'bg-[#0B5C66] text-white'
-                    : 'text-slate-200 hover:bg-white/10'
-                }`}
-              >
-                <span>{item.label}</span>
-                <ArrowRight className="w-4 h-4 text-[#C9A227]" />
-              </button>
-            ))}
+        <div className="lg:hidden bg-white/95 backdrop-blur-lg text-slate-800 animate-fade-in px-4 py-4 space-y-2 shadow-lg">
+          <button
+            onClick={() => {
+              onNavigate('home');
+              setMobileMenuOpen(false);
+            }}
+            className={`w-full text-left px-3 py-2.5 text-base font-medium rounded-md ${
+              currentRoute === 'home' ? 'bg-slate-100 text-[#054457] font-semibold' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            Home
+          </button>
+
+          <div>
+            <button
+              onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
+              className={`w-full text-left px-3 py-2.5 text-base font-medium rounded-md flex items-center justify-between ${
+                isAboutSectionActive ? 'bg-slate-100 text-[#054457] font-semibold' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <span>About Us</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileAboutOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {mobileAboutOpen && (
+              <div className="pl-4 mt-1 space-y-1 ml-3">
+                {aboutSubItems.map((sub) => (
+                  <button
+                    key={sub.route}
+                    onClick={() => {
+                      onNavigate(sub.route);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`w-full text-left px-3 py-2 text-sm font-medium rounded-md ${
+                      currentRoute === sub.route ? 'text-[#054457] font-semibold bg-slate-50' : 'text-slate-600 hover:text-[#054457]'
+                    }`}
+                  >
+                    {sub.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 space-y-3">
+          <button
+            onClick={() => {
+              onNavigate('services');
+              setMobileMenuOpen(false);
+            }}
+            className={`w-full text-left px-3 py-2.5 text-base font-medium rounded-md ${
+              currentRoute === 'services' ? 'bg-slate-100 text-[#054457] font-semibold' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            Services
+          </button>
+
+          <button
+            onClick={() => {
+              onNavigate('contact');
+              setMobileMenuOpen(false);
+            }}
+            className={`w-full text-left px-3 py-2.5 text-base font-medium rounded-md ${
+              currentRoute === 'contact' ? 'bg-slate-100 text-[#054457] font-semibold' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            Contact Us
+          </button>
+
+          <div className="pt-3 space-y-2">
             <button
               onClick={() => {
                 onOpenValuationModal();
                 setMobileMenuOpen(false);
               }}
-              className="w-full py-3 bg-[#C9A227] hover:bg-[#b38e1e] text-slate-900 font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-lg flex items-center justify-center space-x-2"
+              className="w-full py-2.5 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md transition-colors"
             >
-              <Award className="w-4 h-4" />
-              <span>Request Valuation Quote</span>
+              Get Valuation
             </button>
 
-            <div className="p-3 bg-white/5 rounded-xl text-xs space-y-2 text-slate-300">
-              <div className="font-semibold text-white">Direct Phone Contacts:</div>
-              <div className="flex justify-between">
-                <a href="tel:0710157145" className="text-[#C9A227] font-bold">0710 157 145</a>
-                <a href="tel:0711587775" className="text-[#C9A227] font-bold">0711 587 775</a>
-              </div>
-              <div className="text-[11px] text-slate-400 pt-1">
-                Offices: Nairobi, Kisumu, Eldoret, Mombasa
-              </div>
+            <div className="flex justify-between text-xs text-slate-600 pt-1">
+              <a href="tel:0710157145" className="text-[#054457] font-medium">0710 157 145</a>
+              <a href="tel:0711587775" className="text-[#054457] font-medium">0711 587 775</a>
             </div>
           </div>
         </div>

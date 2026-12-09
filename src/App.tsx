@@ -8,8 +8,8 @@ import { CookieBanner } from './components/CookieBanner';
 import { FloatingActions } from './components/FloatingActions';
 import { SitemapModal } from './components/SitemapModal';
 import { LegalModal } from './components/LegalModal';
+import { FAQModal } from './components/FAQModal';
 import { ReadingProgressBar } from './components/ReadingProgressBar';
-import { AccessibilityWidget } from './components/AccessibilityWidget';
 
 // Pages
 import { Home } from './pages/Home';
@@ -28,6 +28,7 @@ export default function App() {
   const [isValuationModalOpen, setIsValuationModalOpen] = useState(false);
   const [isSitemapOpen, setIsSitemapOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [isFaqOpen, setIsFaqOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<'privacy' | 'terms'>('privacy');
 
   const handleOpenLegalModal = (tab: 'privacy' | 'terms' = 'privacy') => {
@@ -35,7 +36,6 @@ export default function App() {
     setIsLegalOpen(true);
   };
 
-  // Parse URL hash for initial route routing if available (e.g. #services/asset-valuation)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
@@ -43,7 +43,7 @@ export default function App() {
         const parts = hash.split('/');
         const route = parts[0] as PageRoute;
         const validRoutes: PageRoute[] = [
-          'home', 'about', 'services', 'industries', 
+          'home', 'about', 'services', 'industries',
           'why-us', 'team', 'contact'
         ];
         if (validRoutes.includes(route)) {
@@ -134,11 +134,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#1E293B]">
-      {/* Top Reading Progress Bar */}
+    <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
       <ReadingProgressBar />
 
-      {/* Header Bar */}
       <Header
         currentRoute={currentRoute}
         onNavigate={handleNavigate}
@@ -146,20 +144,18 @@ export default function App() {
         onOpenValuationModal={() => setIsValuationModalOpen(true)}
       />
 
-      {/* Dynamic Page View Container */}
       <main className="flex-1">
         {renderPage()}
       </main>
 
-      {/* Footer */}
       <Footer
         onNavigate={handleNavigate}
         onOpenValuationModal={() => setIsValuationModalOpen(true)}
         onOpenSitemap={() => setIsSitemapOpen(true)}
         onOpenLegalModal={handleOpenLegalModal}
+        onOpenFaq={() => setIsFaqOpen(true)}
       />
 
-      {/* Interactive Global Modals */}
       <SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}
@@ -183,13 +179,13 @@ export default function App() {
         defaultTab={legalTab}
       />
 
-      {/* Cookie Banner */}
+      <FAQModal
+        isOpen={isFaqOpen}
+        onClose={() => setIsFaqOpen(false)}
+      />
+
       <CookieBanner />
 
-      {/* Accessibility Widget */}
-      <AccessibilityWidget />
-
-      {/* Floating Action Buttons */}
       <FloatingActions />
     </div>
   );

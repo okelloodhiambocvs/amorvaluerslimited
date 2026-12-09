@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, Cpu, Compass, Building, Leaf, ShieldCheck, 
-  Users, TrendingUp, QrCode, Home, ShieldAlert, Scale, 
-  Key, ArrowRight, CheckCircle2, HelpCircle, Calculator, ChevronDown, ChevronUp 
+import {
+  Building2, Cpu, Compass, Building, Leaf, ShieldCheck,
+  Users, TrendingUp, QrCode, Home, ShieldAlert, Scale,
+  Key, Calculator, ArrowLeft, ArrowRight
 } from 'lucide-react';
 import { CORE_SERVICES } from '../data/companyData';
 import { PageRoute } from '../types';
@@ -14,63 +14,185 @@ interface ServicesProps {
   initialServiceId?: string;
 }
 
+const getServiceIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'Cpu':
+      return Cpu;
+    case 'Compass':
+      return Compass;
+    case 'Building':
+      return Building;
+    case 'Leaf':
+      return Leaf;
+    case 'Users':
+      return Users;
+    case 'ShieldCheck':
+      return ShieldCheck;
+    case 'TrendingUp':
+      return TrendingUp;
+    case 'QrCode':
+      return QrCode;
+    case 'Home':
+      return Home;
+    case 'ShieldAlert':
+      return ShieldAlert;
+    case 'Scale':
+      return Scale;
+    case 'Key':
+      return Key;
+    default:
+      return Building2;
+  }
+};
+
 export const Services: React.FC<ServicesProps> = ({
   onNavigate,
   onOpenValuationModal,
   initialServiceId
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [expandedFaqService, setExpandedFaqService] = useState<string | null>(null);
+  const [activeServiceId, setActiveServiceId] = useState<string | null>(initialServiceId || null);
 
   useEffect(() => {
-    if (initialServiceId) {
-      const el = document.getElementById(initialServiceId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+    setActiveServiceId(initialServiceId || null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [initialServiceId]);
 
   const categories = ['All', 'Valuation', 'Consultancy', 'Management', 'Environmental', 'Advisory'];
+
+  const activeService = activeServiceId
+    ? CORE_SERVICES.find(s => s.id === activeServiceId) || null
+    : null;
 
   const filteredServices = selectedCategory === 'All'
     ? CORE_SERVICES
     : CORE_SERVICES.filter(s => s.category === selectedCategory);
 
+  // Dedicated Single-Service View (when a specific service is opened)
+  if (activeService) {
+    const ServiceIcon = getServiceIcon(activeService.iconName);
+
+    return (
+      <div className="bg-white animate-fade-in">
+        <SEOHead
+          title={`${activeService.title} | Amor Valuers Limited`}
+          description={activeService.shortDesc}
+        />
+
+        {/* Service Header Banner */}
+        <section className="bg-[#01465A] text-white py-8 lg:py-10">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-4">
+            <button
+              onClick={() => {
+                setActiveServiceId(null);
+                onNavigate('services');
+              }}
+              className="text-sm font-medium text-[#F6C453] hover:text-white inline-flex items-center gap-1.5 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>All Valuation & Consultancy Services</span>
+            </button>
+
+            <div className="flex items-center gap-3">
+              <ServiceIcon className="w-7 h-7 text-[#F6C453] shrink-0" />
+              <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight text-white">
+                {activeService.title}
+              </h1>
+            </div>
+          </div>
+        </section>
+
+        {/* 1. About This Service */}
+        <section className="bg-white py-8 lg:py-10">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 max-w-4xl space-y-3">
+            <h2 className="text-2xl font-heading font-normal text-[#01465A]">
+              About {activeService.title}
+            </h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+              {activeService.fullDesc}
+            </p>
+          </div>
+        </section>
+
+        {/* 2. How We Deliver This Service */}
+        <section className="bg-slate-50/80 py-8 lg:py-10">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-5">
+            <h2 className="text-2xl font-heading font-normal text-[#01465A]">
+              How We Deliver This Service
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {activeService.process.map((p) => (
+                <div key={p.step} className="bg-white p-5 rounded-md shadow-xs space-y-2">
+                  <div className="text-sm font-semibold text-[#01465A] tabular-nums">
+                    0{p.step}. {p.title}
+                  </div>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {p.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Call to Action */}
+        <section className="bg-white py-8 lg:py-10">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8">
+            <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-1.5">
+                <h3 className="text-2xl font-heading font-normal text-white">
+                  Request a Quote for {activeService.title}
+                </h3>
+                <p className="text-sm text-slate-200">
+                  Submit your instructions or schedule an inspection with our Senior Registered Valuers.
+                </p>
+              </div>
+              <button
+                onClick={onOpenValuationModal}
+                className="px-4 py-2 bg-[#C68B0A] hover:bg-[#a87508] text-white font-medium text-xs rounded-md inline-flex items-center gap-2 shrink-0 transition-colors whitespace-nowrap"
+              >
+                <Calculator className="w-3.5 h-3.5" />
+                <span>Request Quote</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // Services Directory View (when visiting /services without a specific service selected)
   return (
-    <div className="space-y-16 lg:space-y-24 pb-16 animate-fade-in">
-      <SEOHead 
+    <div className="bg-white animate-fade-in">
+      <SEOHead
         title="Our Services | Property & Asset Valuation Kenya"
         description="Comprehensive valuation and real estate consultancy services in Kenya including Property Valuation, Asset Valuation, NEMA EIA, RAP, Due Diligence, and Estate Management."
       />
 
       {/* Header Banner */}
-      <section className="bg-[#083238] text-white py-16 lg:py-20 relative overflow-hidden border-b-2 border-[#C9A227]">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 relative z-10 space-y-4">
-          <div className="inline-flex items-center space-x-2 text-[#C9A227] text-xs font-mono font-medium uppercase tracking-wider">
-            <Building2 className="w-4 h-4" />
-            <span>Comprehensive Professional Catalog</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-wide">
+      <section className="bg-[#01465A] text-white py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-3">
+          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight">
             Valuation, Advisory & Environmental Services
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-sans">
-            Delivering IVS-compliant property and asset valuation, NEMA environmental assessments, and land economics consultancy across Kenya.
+          <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Select any service below to view its scope, delivery methodology, and request a quotation.
           </p>
         </div>
       </section>
 
       {/* Category Filter Toolbar */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-2 p-2 bg-white rounded-2xl shadow-md border border-slate-200 font-mono">
+      <section className="bg-slate-50 py-4">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-xl text-xs font-medium uppercase tracking-wider transition-all ${
+              className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#0B5C66] text-white shadow-md border border-[#C9A227]/30'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-[#01465A] text-white'
+                  : 'bg-white text-slate-700 hover:bg-slate-200'
               }`}
             >
               {cat}
@@ -79,140 +201,70 @@ export const Services: React.FC<ServicesProps> = ({
         </div>
       </section>
 
-      {/* Services List */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-8 space-y-16">
-        {filteredServices.map((service) => (
-          <div
-            key={service.id}
-            id={service.id}
-            className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-200/80 scroll-mt-28 space-y-8"
-          >
-            {/* Title & Category Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-              <div className="space-y-1">
-                <span className="px-3 py-1 bg-[#0B5C66]/10 text-[#0B5C66] font-mono font-medium text-xs rounded-full inline-block uppercase tracking-wider">
-                  {service.category}
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-heading font-normal text-[#083238]">
-                  {service.title}
-                </h2>
-              </div>
-              <button
-                onClick={onOpenValuationModal}
-                className="px-6 py-3 bg-[#083238] hover:bg-[#0B5C66] text-white font-mono font-medium text-xs uppercase tracking-wider rounded-xl shadow-md inline-flex items-center space-x-2 transition-colors shrink-0 border border-[#C9A227]/30"
+      {/* Services Directory Grid */}
+      <section className="bg-white py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredServices.map((service) => {
+            const ServiceIcon = getServiceIcon(service.iconName);
+            return (
+              <div
+                key={service.id}
+                className="bg-slate-50/80 p-6 flex flex-col justify-between space-y-4 rounded-md"
               >
-                <Calculator className="w-4 h-4 text-[#C9A227]" />
-                <span>Request Quote for This Service</span>
-              </button>
-            </div>
-
-            {/* Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              
-              {/* Description & Benefits */}
-              <div className="lg:col-span-7 space-y-6">
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
-                  {service.fullDesc}
-                </p>
-
-                <div className="space-y-3">
-                  <h4 className="text-xs font-mono font-medium text-[#0B5C66] uppercase tracking-wider">
-                    Key Advantages & Value Delivered:
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {service.benefits.map((b, i) => (
-                      <div key={i} className="flex items-start space-x-2 text-xs text-slate-700 p-2.5 bg-slate-50 rounded-xl font-sans">
-                        <CheckCircle2 className="w-4 h-4 text-[#C9A227] shrink-0 mt-0.5" />
-                        <span>{b}</span>
-                      </div>
-                    ))}
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <ServiceIcon className="w-5 h-5 text-[#01465A] shrink-0" />
+                    <h2 className="text-xl font-heading font-normal text-[#01465A]">
+                      {service.title}
+                    </h2>
                   </div>
+                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
+                    {service.shortDesc}
+                  </p>
                 </div>
 
-                <div className="space-y-2">
-                  <h4 className="text-xs font-mono font-medium text-slate-500 uppercase tracking-wider">
-                    Industries Served:
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {service.industriesServed.map((ind, idx) => (
-                      <span key={idx} className="px-2.5 py-1 bg-slate-100 text-slate-700 font-mono font-medium text-xs rounded-lg">
-                        {ind}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Service Process Workflow */}
-              <div className="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
-                <h4 className="text-sm font-heading font-normal text-[#083238]">
-                  Methodology & Execution Steps
-                </h4>
-
-                <div className="space-y-3 font-sans">
-                  {service.process.map((p) => (
-                    <div key={p.step} className="flex items-start space-x-3 text-xs">
-                      <div className="w-6 h-6 rounded-full bg-[#0B5C66] text-white font-mono font-bold flex items-center justify-center shrink-0">
-                        {p.step}
-                      </div>
-                      <div>
-                        <div className="font-semibold text-slate-800">{p.title}</div>
-                        <div className="text-slate-500">{p.desc}</div>
-                      </div>
-                    </div>
-                  ))}
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    onClick={() => onNavigate('services', service.id)}
+                    className="text-sm font-medium text-[#01465A] hover:text-[#C68B0A] inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>View Service</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={onOpenValuationModal}
+                    className="px-3.5 py-1.5 bg-[#01465A] hover:bg-[#013646] text-white font-medium text-xs rounded-md transition-colors whitespace-nowrap"
+                  >
+                    Request Quote
+                  </button>
                 </div>
               </div>
-
-            </div>
-
-            {/* Targeted FAQs if available */}
-            {service.faqs && service.faqs.length > 0 && (
-              <div className="pt-6 border-t border-slate-100 space-y-3">
-                <h4 className="text-xs font-mono font-medium text-[#0B5C66] uppercase tracking-wider flex items-center gap-1.5">
-                  <HelpCircle className="w-4 h-4 text-[#C9A227]" />
-                  <span>Frequently Asked Questions regarding {service.title}</span>
-                </h4>
-
-                <div className="space-y-2 font-sans">
-                  {service.faqs.map((faq, fIdx) => (
-                    <div key={fIdx} className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs">
-                      <div className="font-semibold text-slate-800 mb-1">
-                        Q: {faq.question}
-                      </div>
-                      <div className="text-slate-600 leading-relaxed">
-                        A: {faq.answer}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-          </div>
-        ))}
-      </section>
-
-      {/* CTA Bottom Bar */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="bg-[#083238] text-white rounded-3xl p-8 lg:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-[#C9A227]/30">
-          <div className="space-y-2">
-            <h3 className="text-2xl font-heading font-normal text-white">
-              Need a Custom Valuation or Advisory Proposal?
-            </h3>
-            <p className="text-xs text-slate-300 font-sans">
-              Contact our Senior Registered Valuers across Nairobi, Kisumu, Eldoret, and Mombasa.
-            </p>
-          </div>
-          <button
-            onClick={onOpenValuationModal}
-            className="px-8 py-4 bg-[#C9A227] hover:bg-[#b38e1e] text-slate-900 font-mono font-medium text-xs uppercase tracking-wider rounded-xl shadow-lg shrink-0"
-          >
-            Get Valuation Quote
-          </button>
+            );
+          })}
         </div>
       </section>
 
+      {/* CTA Bottom Bar */}
+      <section className="bg-slate-50/70 py-8">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-1.5">
+              <h3 className="text-2xl font-heading font-normal text-white">
+                Need a Custom Valuation or Advisory Proposal?
+              </h3>
+              <p className="text-sm text-slate-200">
+                Contact our Senior Registered Valuers across Nairobi, Kisumu, Eldoret, and Mombasa.
+              </p>
+            </div>
+            <button
+              onClick={onOpenValuationModal}
+              className="px-4 py-2 bg-[#C68B0A] hover:bg-[#a87508] text-white font-medium text-xs rounded-md shrink-0 transition-colors whitespace-nowrap"
+            >
+              Get Valuation Quote
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

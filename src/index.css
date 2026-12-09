@@ -8,11 +8,13 @@
 
 @layer base {
   :root {
-    --primary: #0B1F3A;
-    --secondary: #005BAC;
-    --accent: #C9A227;
-    --neutral-light: #F5F7FA;
-    --neutral-dark: #4A4A4A;
+    --primary: #054457;
+    --primary-hover: #043645;
+    --secondary: #0A627A;
+    --accent: #C68B0A;
+    --neutral-light: #FFFFFF;
+    --neutral-subtle: #F8FAFC;
+    --neutral-dark: #0F172A;
   }
 
   *, *::before, *::after {
@@ -24,11 +26,16 @@
     font-weight: 600;
   }
 
+  html {
+    font-size: 16.5px;
+  }
+
   body {
     font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
     color: #1E293B;
-    background-color: #F5F7FA;
-    line-height: 1.6;
+    background-color: #FFFFFF;
+    line-height: 1.65;
   }
 
   button, input, select, textarea, nav, label, .font-secondary {
@@ -36,7 +43,6 @@
   }
 }
 
-/* Custom font utilities for Futura typography specs */
 .font-heading {
   font-family: 'Futura', 'Futura PT', 'Jost', system-ui, -apple-system, sans-serif;
 }
@@ -54,28 +60,13 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1F3A;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #005BAC;
-  border-radius: 4px;
+  background: #054457;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C9A227;
-}
-
-/* Custom pulse glow */
-@keyframes subtle-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(201, 162, 39, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(201, 162, 39, 0.4);
-  }
-}
-
-.glow-gold {
-  animation: subtle-glow 3s infinite ease-in-out;
+  background: #C68B0A;
 }
 
 @keyframes fadeIn {
@@ -89,10 +80,9 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.25s ease-out forwards;
+  animation: fadeIn 0.2s ease-out forwards;
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.25s ease-out forwards;
+  animation: fadeInUp 0.2s ease-out forwards;
 }
-

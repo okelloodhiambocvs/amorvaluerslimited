@@ -1,8 +1,5 @@
-import React from 'react';
-import { 
-  Building2, Landmark, Building, MapPin, Shield, Scale, 
-  HardHat, Globe, Activity, ArrowRight, CheckCircle2, Calculator 
-} from 'lucide-react';
+import React, { useEffect } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/companyData';
 import { PageRoute } from '../types';
 import { SEOHead } from '../components/SEOHead';
@@ -18,85 +15,128 @@ export const Industries: React.FC<IndustriesProps> = ({
   onOpenValuationModal,
   initialIndustryId
 }) => {
+  useEffect(() => {
+    if (initialIndustryId) {
+      const el = document.getElementById(initialIndustryId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [initialIndustryId]);
+
+  const primaryIndustries = INDUSTRIES.slice(0, 4);
+  const secondaryIndustries = INDUSTRIES.slice(4);
+
   return (
-    <div className="space-y-16 lg:space-y-24 pb-16 animate-fade-in">
-      <SEOHead 
+    <div className="bg-white animate-fade-in">
+      <SEOHead
         title="Industries We Serve | Real Estate & Asset Valuation Kenya"
         description="Amor Valuers Limited delivers specialized property and asset valuation services for Banks, Government, Insurance, Law Firms, Developers, NGOs, and Corporate Organizations."
       />
 
       {/* Header Banner */}
-      <section className="bg-[#083238] text-white py-16 lg:py-20 relative overflow-hidden border-b-2 border-[#C9A227]">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 relative z-10 space-y-4">
-          <div className="inline-flex items-center space-x-2 text-[#C9A227] text-xs font-mono font-medium uppercase tracking-wider">
-            <Building className="w-4 h-4" />
-            <span>Target Sectors & Institutional Clients</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-wide">
+      <section className="bg-[#054457] text-white py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-3">
+          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight">
             Industries We Serve Across Kenya
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-sans">
+          <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
             Tailored valuation, due diligence, and environmental advisory solutions for banking, infrastructure, government, legal, and commercial entities.
           </p>
         </div>
       </section>
 
-      {/* Industries Grid */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-8 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {INDUSTRIES.map((ind) => (
+      {/* Primary Industries — WHITE */}
+      <section className="bg-white py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+          {primaryIndustries.map((ind) => (
             <div
               key={ind.id}
               id={ind.id}
-              className="bg-white rounded-3xl p-8 shadow-xl border border-slate-200/80 space-y-6 scroll-mt-28 flex flex-col justify-between"
+              className="space-y-3 scroll-mt-28 flex flex-col justify-between"
             >
-              <div className="space-y-4">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#083238] text-[#C9A227] flex items-center justify-center shadow-md border border-[#C9A227]/30">
-                    <Building className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-heading font-normal text-[#083238]">
-                      {ind.name}
-                    </h3>
-                    <span className="text-xs text-slate-500 font-mono font-medium">Specialized Sector Advisory</span>
-                  </div>
-                </div>
+              <div className="space-y-2.5">
+                <h2 className="text-xl sm:text-2xl font-heading font-normal text-[#054457]">
+                  {ind.name}
+                </h2>
 
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   {ind.description}
                 </p>
 
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
-                  <span className="text-xs font-mono font-medium text-[#0B5C66] uppercase tracking-wider block">
+                <div className="space-y-1 text-sm text-slate-700">
+                  <div className="font-semibold text-[#054457]">
                     Key Valuation Services Required:
-                  </span>
-                  <div className="space-y-1 text-xs text-slate-700 font-sans">
-                    {ind.keyServices.map((ks, i) => (
-                      <div key={i} className="flex items-center space-x-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A227] shrink-0" />
-                        <span>{ks}</span>
-                      </div>
-                    ))}
                   </div>
+                  <p className="text-slate-600">{ind.keyServices.join(' · ')}</p>
                 </div>
 
-                <div className="p-3 bg-[#083238]/5 rounded-xl border border-[#083238]/10 text-xs text-slate-700 font-sans">
-                  <strong className="font-mono font-semibold text-[#083238]">Track Record Highlight:</strong> {ind.caseHighlight}
+                <div className="text-sm text-slate-600">
+                  <strong className="text-[#054457]">Track Record:</strong> {ind.caseHighlight}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between font-mono">
+              <div className="pt-2 flex items-center justify-between">
                 <button
                   onClick={() => onNavigate('services')}
-                  className="text-xs font-medium text-[#0B5C66] hover:underline flex items-center space-x-1"
+                  className="text-sm font-medium text-[#054457] hover:text-[#C68B0A] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Explore Associated Services</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={onOpenValuationModal}
-                  className="px-4 py-2 bg-[#083238] hover:bg-[#0B5C66] text-white font-medium text-xs rounded-xl transition-colors border border-[#C9A227]/30"
+                  className="px-3.5 py-1.5 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md transition-colors whitespace-nowrap"
+                >
+                  Request Consultation
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Secondary Industries — LOGO DEEP TEAL/GREEN */}
+      <section className="bg-[#01465A] text-white py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+          {secondaryIndustries.map((ind) => (
+            <div
+              key={ind.id}
+              id={ind.id}
+              className="space-y-3 scroll-mt-28 flex flex-col justify-between"
+            >
+              <div className="space-y-2.5">
+                <h2 className="text-xl sm:text-2xl font-heading font-normal text-white">
+                  {ind.name}
+                </h2>
+
+                <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+                  {ind.description}
+                </p>
+
+                <div className="space-y-1 text-sm text-slate-100">
+                  <div className="font-semibold text-[#F6C453]">
+                    Key Valuation Services Required:
+                  </div>
+                  <p className="text-slate-200">{ind.keyServices.join(' · ')}</p>
+                </div>
+
+                <div className="text-sm text-slate-200">
+                  <strong className="text-[#F6C453]">Track Record:</strong> {ind.caseHighlight}
+                </div>
+              </div>
+
+              <div className="pt-2 flex items-center justify-between">
+                <button
+                  onClick={() => onNavigate('services')}
+                  className="text-sm font-medium text-white hover:text-[#F6C453] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Explore Associated Services</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={onOpenValuationModal}
+                  className="px-3.5 py-1.5 bg-[#C68B0A] hover:bg-[#a87508] text-white font-medium text-xs rounded-md transition-colors whitespace-nowrap"
                 >
                   Request Consultation
                 </button>
@@ -107,25 +147,26 @@ export const Industries: React.FC<IndustriesProps> = ({
       </section>
 
       {/* CTA Bar */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="bg-[#083238] text-white rounded-3xl p-8 lg:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-[#C9A227]/30">
-          <div className="space-y-2">
-            <h3 className="text-2xl font-heading font-normal text-white">
-              Don't See Your Specific Industry Sector?
-            </h3>
-            <p className="text-xs text-slate-300 font-sans">
-              Our Senior Registered Valuers handle specialized custom appraisals across all asset classes in Kenya.
-            </p>
+      <section className="bg-slate-50/70 py-8">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="bg-[#054457] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-1.5">
+              <h3 className="text-2xl font-heading font-normal text-white">
+                Don't See Your Specific Industry Sector?
+              </h3>
+              <p className="text-sm text-slate-200">
+                Our Senior Registered Valuers handle specialized custom appraisals across all asset classes in Kenya.
+              </p>
+            </div>
+            <button
+              onClick={onOpenValuationModal}
+              className="px-4 py-2 bg-[#C68B0A] hover:bg-[#a87508] text-white font-medium text-xs rounded-md shrink-0 transition-colors whitespace-nowrap"
+            >
+              Inquire with Senior Valuers
+            </button>
           </div>
-          <button
-            onClick={onOpenValuationModal}
-            className="px-8 py-4 bg-[#C9A227] hover:bg-[#b38e1e] text-slate-900 font-mono font-medium text-xs uppercase tracking-wider rounded-xl shadow-lg shrink-0"
-          >
-            Inquire with Senior Valuers
-          </button>
         </div>
       </section>
-
     </div>
   );
 };

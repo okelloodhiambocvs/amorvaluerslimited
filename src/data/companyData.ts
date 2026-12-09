@@ -1,9 +1,4 @@
-import { ServiceItem, IndustryItem, ProjectCaseStudy, TeamMember, OfficeLocation, ArticleItem, Testimonial } from '../types';
-import willisImg from '../assets/images/willis_misisare_portrait_1785242324288.jpg';
-import abelImg from '../assets/images/abel_onyango_portrait_1785242337777.jpg';
-import davidImg from '../assets/images/david_mwangi_portrait_1785242351563.jpg';
-import susanImg from '../assets/images/susan_karani_portrait_1785242363527.jpg';
-import eteImg from '../assets/images/ete_omondi_portrait_1785242376572.jpg';
+import { ServiceItem, IndustryItem, TeamMember, OfficeLocation } from '../types';
 
 export const COMPANY_DETAILS = {
   name: 'AMOR VALUERS LIMITED',
@@ -71,15 +66,6 @@ export const COMPANY_DETAILS = {
     }
   ] as OfficeLocation[]
 };
-
-export const STATS = [
-  { label: 'Service Areas Across Kenya', value: '20+' },
-  { label: 'Nationwide Presence', value: '4 Hubs' },
-  { label: 'Licensed VRB/ISK Valuers', value: '100% Certified' },
-  { label: 'Turnaround Accuracy Rate', value: '99.8%' },
-  { label: 'Government & Corporate Clients', value: '50+' },
-  { label: 'Valuation Portfolio Value', value: 'KES 250B+' }
-];
 
 export const CLIENT_INSTITUTIONS = [
   'World Bank',
@@ -538,26 +524,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     nationality: 'Kenyan'
   },
   {
-    id: 'team-3',
-    name: 'Patrick Agutu',
-    title: 'Financial Expert & Senior Consultant',
-    qualification: 'B.Sc. Business Administration (USIU), Dip. Business Management (KIM), CPA-K, ICPAK Member',
-    experienceYears: 15,
-    bio: 'Senior consultant with wide experience in institutional budgeting, preparation of Annual Accounts, Budget Management, Financial Advisory, and External and Internal Audits. Holds a Bachelor of Science in Business Administration from USIU, National Diploma in Business Management from KIM, and is a Certified Public Accountant of Kenya (CPA-K) and member of ICPAK.',
-    expertise: ['Financial Advisory & Audit', 'Institutional Budgeting', 'Annual Accounts Preparation', 'Budget Management', 'Internal Controls'],
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
-    email: 'amorvaluersltd@gmail.com',
-    isLeadership: true,
-    education: [
-      'Bachelor of Science in Business Administration (BSc. BS Admin) - United States International University (USIU)',
-      'National Diploma in Business Management - Kenya Institute of Management (KIM)'
-    ],
-    memberships: [
-      'Certified Public Accountant of Kenya (CPA-K)',
-      'Member - Institute of Certified Public Accountants of Kenya (ICPAK)'
-    ]
-  },
-  {
     id: 'team-4',
     name: 'Belinda Awuor Nyakinya',
     title: 'RAP Expert & Lead NEMA & Social Safeguards Specialist',
@@ -584,86 +550,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
       'RAP studies & ESMP Review for KUP building and Civil Works project under AWEMAC',
       'ESIA for storm water drainage works for Kisumu, Eldoret and Kericho under Aquaclean Services'
     ]
-  },
-  {
-    id: 'team-5',
-    name: 'Brayan Okello Odhiambo',
-    title: 'Communication, Marketing & PR Officer',
-    qualification: 'B.A. Communication & Media Technology with IT (Maseno University)',
-    experienceYears: 9,
-    bio: 'Over 9 years of experience in strategic communications, public relations, corporate brand marketing, proposal development, and grant writing. Combines practical entrepreneurial experience as Founder of House Ventures Consultancy with extensive community mobilization, fundraising, and project facilitation. Successfully implemented the PLEAD project under Amkeni Wakenya and UNDP in Kisumu County, and has executed high-impact proposals and marketing strategies for premier institutions including Kenya Women Teachers Association (KEWOTA), Wamae and Allen Advocates, Infomax Media, ENA Coach Foundation, and Drip Lounge.',
-    expertise: ['Strategic Communications', 'Public Relations (PR)', 'Proposal & Grant Writing', 'Brand Marketing', 'Fundraising & Stakeholder Engagement', 'Youth Training & Facilitation'],
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
-    email: 'okelloodhiambocvs@gmail.com',
-    isLeadership: false,
-    education: [
-      'Bachelor of Arts in Communication and Media Technology with IT - Maseno University (2011–2015)',
-      'Proposal Writing & Grant Seeking Essentials Certifications - Cornerstone OnDemand Foundation (2023)',
-      'Fundraising Essentials & Nonprofit Storytelling Certificates - Cornerstone OnDemand Foundation (2023)',
-      'Certified Peer Educator - I Choose Life Kenya & National AIDS Control Council (2013)'
-    ],
-    assignmentsHandled: [
-      'Implemented PLEAD (Programme for Legal Empowerment and Aid Delivery) project under Amkeni Wakenya and UNDP in Kisumu County',
-      'Developed comprehensive project proposals & marketing strategies for Kenya Women Teachers Association (KEWOTA)',
-      'Formulated strategic marketing strategies, corporate profiles & PR proposals for Wamae and Allen Advocates',
-      'Executed strategic proposals, marketing strategies & PR campaigns for Infomax Media',
-      'Delivered grant proposals, corporate profiles & branding strategies for ENA Coach Foundation & Drip Lounge',
-      'Organized & facilitated Community Legal Aid Clinics expanding access to justice under National Legal Aid Act 2016',
-      'Founder of House Ventures Consultancy — provided strategic documentation, professional branding & career advisory for 120+ professionals'
-    ]
-  }
-];
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 'test-1',
-    quote: 'Amor Valuers Limited delivered a thorough asset valuation and spatial mapping report for our national irrigation scheme infrastructure on tight deadlines. Their technical competence, precision, and professionalism were outstanding.',
-    author: 'Abel Onyango',
-    role: 'Director of Assets & Infrastructure',
-    organization: 'National Infrastructure & Irrigation Authority',
-    avatar: abelImg,
-    rating: 5,
-    sector: 'Government'
-  },
-  {
-    id: 'test-2',
-    quote: 'When evaluating multi-million dollar mortgage security portfolios, accuracy and independence are non-negotiable. Willis Misisare and our credit committee rely on Amor Valuers for well-substantiated, IVS-compliant valuation reports that pass every audit.',
-    author: 'Willis Misisare',
-    role: 'Senior Credit Risk Manager',
-    organization: 'Tier-1 Commercial Banking Group',
-    avatar: willisImg,
-    rating: 5,
-    sector: 'Banking'
-  },
-  {
-    id: 'test-3',
-    quote: 'We retained Amor Valuers for a critical land due diligence audit before acquiring 50 acres for a commercial business park. David Mwangi and our investment team were blown away by their boundary verification and title search speed.',
-    author: 'David Mwangi',
-    role: 'Managing Director',
-    organization: 'East Africa Real Estate & Property Partners',
-    avatar: davidImg,
-    rating: 5,
-    sector: 'Private Equity'
-  },
-  {
-    id: 'test-4',
-    quote: 'Amor Valuers conducted a full Environmental Impact Assessment (EIA) for our mixed-use tower development in Westlands, Nairobi. Susan Karani and our project execution team secured NEMA approval seamlessly and ahead of schedule.',
-    author: 'Susan Karani',
-    role: 'Chief Operations Officer',
-    organization: 'Apex Heights Development Group',
-    avatar: susanImg,
-    rating: 5,
-    sector: 'Environmental & NEMA'
-  },
-  {
-    id: 'test-5',
-    quote: 'Prompt, professional, and deeply knowledgeable about local market trends across Kisumu and Western Kenya. Ete Omondi and our engineering directors found their plant and heavy machinery valuation report indisputable.',
-    author: 'Ete Omondi',
-    role: 'General Manager',
-    organization: 'Highland Agro-Processing & Industrial Enterprise',
-    avatar: eteImg,
-    rating: 5,
-    sector: 'Plant & Machinery'
   }
 ];
 

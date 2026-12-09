@@ -27,12 +27,12 @@ export const downloadCompanyProfile = () => {
     
     // Top header bar on secondary pages
     if (pageCount > 1) {
-      doc.setFillColor(8, 50, 56); // #083238
+      doc.setFillColor(5, 68, 87); // #083238
       doc.rect(0, 0, pageWidth, 8, 'F');
       
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8);
-      doc.setTextColor(201, 162, 39); // #C9A227
+      doc.setTextColor(198, 139, 10); // #C9A227
       doc.text('AMOR VALUERS LIMITED — CORPORATE PROFILE & SERVICES BROCHURE', margin, 5.5);
     }
 
@@ -51,11 +51,11 @@ export const downloadCompanyProfile = () => {
   // --- PAGE 1: COVER & EXECUTIVE SUMMARY ---
 
   // Header Banner Background
-  doc.setFillColor(8, 50, 56); // #083238
+  doc.setFillColor(5, 68, 87); // #083238
   doc.rect(0, 0, pageWidth, 45, 'F');
 
   // Gold accent bar
-  doc.setFillColor(201, 162, 39); // #C9A227
+  doc.setFillColor(198, 139, 10); // #C9A227
   doc.rect(0, 45, pageWidth, 3, 'F');
 
   // Company Name
@@ -67,7 +67,7 @@ export const downloadCompanyProfile = () => {
   // Subtitle
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(201, 162, 39);
+  doc.setTextColor(198, 139, 10);
   doc.text('VALUATION, REAL ESTATE ADVISORY & ENVIRONMENTAL CONSULTANCY', margin, 26);
 
   doc.setFont('helvetica', 'normal');
@@ -85,7 +85,7 @@ export const downloadCompanyProfile = () => {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(8, 50, 56);
+  doc.setTextColor(5, 68, 87);
   doc.text('EXECUTIVE OVERVIEW', margin + 5, y + 8);
 
   doc.setFont('helvetica', 'normal');
@@ -102,7 +102,7 @@ export const downloadCompanyProfile = () => {
   // Key Corporate Credentials (Grid)
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(8, 50, 56);
+  doc.setTextColor(5, 68, 87);
   doc.text('STATUTORY REGISTRATIONS & ACCREDITATIONS', margin, y);
   y += 5;
 
@@ -121,7 +121,7 @@ export const downloadCompanyProfile = () => {
     
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.setTextColor(11, 92, 102);
+    doc.setTextColor(10, 98, 122);
     doc.text(item.label, margin + 3, y + 4.8);
 
     doc.setFont('helvetica', 'normal');
@@ -136,10 +136,10 @@ export const downloadCompanyProfile = () => {
   checkAddPage(15);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.setTextColor(8, 50, 56);
+  doc.setTextColor(5, 68, 87);
   doc.text('CORE SERVICES PORTFOLIO', margin, y);
   
-  doc.setDrawColor(201, 162, 39);
+  doc.setDrawColor(198, 139, 10);
   doc.setLineWidth(0.5);
   doc.line(margin, y + 2, pageWidth - margin, y + 2);
   y += 8;
@@ -148,7 +148,7 @@ export const downloadCompanyProfile = () => {
     checkAddPage(22);
     
     // Service title pill
-    doc.setFillColor(11, 92, 102);
+    doc.setFillColor(10, 98, 122);
     doc.rect(margin, y, contentWidth, 6, 'F');
 
     doc.setFont('helvetica', 'bold');
@@ -182,10 +182,10 @@ export const downloadCompanyProfile = () => {
   // Panel Banks & Client Institutions
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.setTextColor(8, 50, 56);
+  doc.setTextColor(5, 68, 87);
   doc.text('PANEL BANKING & CLIENT INSTITUTIONS', margin, y);
   
-  doc.setDrawColor(201, 162, 39);
+  doc.setDrawColor(198, 139, 10);
   doc.line(margin, y + 2, pageWidth - margin, y + 2);
   y += 8;
 
@@ -210,7 +210,7 @@ export const downloadCompanyProfile = () => {
       
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7.5);
-      doc.setTextColor(8, 50, 56);
+      doc.setTextColor(5, 68, 87);
       doc.text(client, margin + idx * (contentWidth / 3 + 1) + 2, y + 4.8);
     });
     y += 9;
@@ -222,10 +222,10 @@ export const downloadCompanyProfile = () => {
   checkAddPage(30);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.setTextColor(8, 50, 56);
+  doc.setTextColor(5, 68, 87);
   doc.text('REGIONAL OFFICE NETWORK', margin, y);
   
-  doc.setDrawColor(201, 162, 39);
+  doc.setDrawColor(198, 139, 10);
   doc.line(margin, y + 2, pageWidth - margin, y + 2);
   y += 8;
 
@@ -237,7 +237,7 @@ export const downloadCompanyProfile = () => {
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
-    doc.setTextColor(8, 50, 56);
+    doc.setTextColor(5, 68, 87);
     doc.text(`${office.city.toUpperCase()} OFFICE ${office.isHeadquarters ? '(HEADQUARTERS)' : ''}`, margin + 4, y + 5);
 
     doc.setFont('helvetica', 'normal');
@@ -251,12 +251,12 @@ export const downloadCompanyProfile = () => {
 
   // Direct Contact & Inquiry Box
   checkAddPage(35);
-  doc.setFillColor(8, 50, 56);
+  doc.setFillColor(5, 68, 87);
   doc.roundedRect(margin, y, contentWidth, 28, 3, 3, 'F');
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(201, 162, 39);
+  doc.setTextColor(198, 139, 10);
   doc.text('OFFICIAL CONTACT & VALUATION INQUIRIES', margin + 6, y + 7);
 
   doc.setFont('helvetica', 'normal');
