@@ -17,8 +17,8 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, onOpenSearch }) 
           <span className="text-xs font-medium text-[#C68B0A] block">
             Error 404
           </span>
-          <h1 className="text-2xl sm:text-3xl font-heading font-normal text-[#054457]">
-            Page Not Found
+          <h1 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-[#01465A]">
+            PAGE NOT FOUND
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             The page or valuation resource you requested might have been moved or updated. You can use our site search or return to the homepage.
@@ -28,7 +28,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, onOpenSearch }) 
         <div className="flex flex-wrap gap-3 justify-center pt-1">
           <button
             onClick={() => onNavigate('home')}
-            className="px-4 py-2 bg-[#054457] hover:bg-[#043645] text-white font-medium text-xs rounded-md inline-flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2 bg-[#01465A] hover:bg-[#013646] text-white font-medium text-xs rounded-md inline-flex items-center gap-1.5 transition-colors"
           >
             <HomeIcon className="w-3.5 h-3.5 text-[#C68B0A]" />
             <span>Return Home</span>
@@ -36,7 +36,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, onOpenSearch }) 
 
           <button
             onClick={onOpenSearch}
-            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-[#054457] font-medium text-xs rounded-md inline-flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-[#01465A] font-medium text-xs rounded-md inline-flex items-center gap-1.5 transition-colors"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Search Site</span>

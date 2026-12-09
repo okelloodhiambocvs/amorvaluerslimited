@@ -23,9 +23,9 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
         <div className="max-w-7xl mx-auto px-4 lg:px-8 py-10 lg:py-14">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-normal tracking-tight leading-[1.12] text-white">
-                Precision That Defines{' '}
-                <span className="text-[#C68B0A]">Property Value.</span>
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-bold uppercase tracking-wide leading-[1.1] text-white">
+                DEFINING{' '}
+                <span className="text-[#C68B0A]">PROPERTY VALUE.</span>
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed max-w-2xl">
@@ -57,14 +57,6 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-200">
-                <span>Licensed VRB Reg. Cap 532</span>
-                <span aria-hidden="true" className="text-[#C68B0A]">·</span>
-                <span>ISK Certified Land Economists</span>
-                <span aria-hidden="true" className="text-[#C68B0A]">·</span>
-                <span>NEMA Accredited Lead Experts</span>
-              </div>
             </div>
 
             <div className="lg:col-span-5">
@@ -84,8 +76,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
       <section className="bg-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#01465A] leading-tight">
-              A Professionally Registered Valuation & Real Estate Advisory Firm
+            <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-[#01465A] leading-tight">
+              REGISTERED VALUATION FIRM
             </h2>
 
             <p className="text-slate-600 text-base leading-relaxed">
@@ -123,8 +115,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
       <section className="bg-[#01465A] text-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-3xl sm:text-4xl font-heading font-normal text-white">
-              Our Core Consultancy & Valuation Services
+            <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+              OUR CORE SERVICES
             </h2>
 
             <button
@@ -170,14 +162,14 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
         </div>
       </section>
 
-      {/* 4. TRUST INDICATORS — CREATIVE FLOWCHART-INSPIRED DESIGN */}
+      {/* 4. TRUST INDICATORS */}
       <TrustIndicators />
 
       {/* 5. WHY CHOOSE US FLOWCHART — WHITE */}
       <section className="bg-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <WhyChooseUsFlowchart
-            heading="Why Corporate Clients & Investors Trust Amor Valuers"
+            heading="WHY CHOOSE US"
             subtitle="Four core commitments that guide every valuation, environmental audit, and real estate advisory brief across all 47 counties."
             onActionClick={() => onNavigate('why-us')}
             actionLabel="Discover Our Full Methodologies"
@@ -190,8 +182,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onOpenValuationModal }) 
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
             <div className="space-y-1.5 max-w-2xl">
-              <h2 className="text-2xl sm:text-3xl font-heading font-normal leading-tight text-white">
-                Need Professional Property Valuation or Advisory Services?
+              <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide leading-tight text-white">
+                REQUEST A VALUATION
               </h2>
               <p className="text-slate-200 text-base">
                 Speak with our senior land economists and registered valuers across our Nairobi, Kisumu, Eldoret, and Mombasa offices today.

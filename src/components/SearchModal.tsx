@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Search, X, ChevronRight } from 'lucide-react';
 import { CORE_SERVICES, COMPANY_DETAILS } from '../data/companyData';
 import { PageRoute } from '../types';
+import { sanitizeTextInput } from '../utils/sanitize';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -49,12 +50,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onNav
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in">
       <div className="bg-white w-full max-w-2xl shadow-2xl overflow-hidden border border-slate-200 my-auto">
         <div className="relative flex items-center px-5 py-3.5 border-b border-slate-200 bg-slate-50">
-          <Search className="w-4 h-4 text-[#054457] mr-3" />
+          <Search className="w-4 h-4 text-[#01465A] mr-3" />
           <input
             type="text"
+            maxLength={100}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search valuation services, EIA, offices..."
+            onChange={(e) => setQuery(sanitizeTextInput(e.target.value, 100))}
+            placeholder="Search valuation services, offices..."
             className="w-full bg-transparent text-slate-800 text-sm font-medium placeholder-slate-400 focus:outline-none"
             autoFocus
           />

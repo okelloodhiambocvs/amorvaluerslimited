@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Component, ErrorInfo, ReactNode } from 'react';
 import { PageRoute } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -20,6 +20,53 @@ import { WhyChooseUs } from './pages/WhyChooseUs';
 import { OurTeam } from './pages/OurTeam';
 import { Contact } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  declare readonly props: Readonly<ErrorBoundaryProps>;
+  state: ErrorBoundaryState = { hasError: false };
+
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+  }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Application render error:', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex flex-col items-center justify-center bg-white px-6 text-center space-y-4">
+          <h1 className="text-3xl font-heading font-bold uppercase text-[#01465A]">
+            AMOR VALUERS LIMITED
+          </h1>
+          <p className="text-slate-600 text-base max-w-md">
+            Something interrupted loading this view. Please reload to continue.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 bg-[#01465A] text-white text-sm font-medium rounded-md hover:bg-[#013646] transition-colors"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>('home');
@@ -134,59 +181,61 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
-      <ReadingProgressBar />
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-white text-[#1E293B]">
+        <ReadingProgressBar />
 
-      <Header
-        currentRoute={currentRoute}
-        onNavigate={handleNavigate}
-        onOpenSearch={() => setIsSearchOpen(true)}
-        onOpenValuationModal={() => setIsValuationModalOpen(true)}
-      />
+        <Header
+          currentRoute={currentRoute}
+          onNavigate={handleNavigate}
+          onOpenSearch={() => setIsSearchOpen(true)}
+          onOpenValuationModal={() => setIsValuationModalOpen(true)}
+        />
 
-      <main className="flex-1">
-        {renderPage()}
-      </main>
+        <main className="flex-1">
+          {renderPage()}
+        </main>
 
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenValuationModal={() => setIsValuationModalOpen(true)}
-        onOpenSitemap={() => setIsSitemapOpen(true)}
-        onOpenLegalModal={handleOpenLegalModal}
-        onOpenFaq={() => setIsFaqOpen(true)}
-      />
+        <Footer
+          onNavigate={handleNavigate}
+          onOpenValuationModal={() => setIsValuationModalOpen(true)}
+          onOpenSitemap={() => setIsSitemapOpen(true)}
+          onOpenLegalModal={handleOpenLegalModal}
+          onOpenFaq={() => setIsFaqOpen(true)}
+        />
 
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        onNavigate={handleNavigate}
-      />
+        <SearchModal
+          isOpen={isSearchOpen}
+          onClose={() => setIsSearchOpen(false)}
+          onNavigate={handleNavigate}
+        />
 
-      <ValuationModal
-        isOpen={isValuationModalOpen}
-        onClose={() => setIsValuationModalOpen(false)}
-      />
+        <ValuationModal
+          isOpen={isValuationModalOpen}
+          onClose={() => setIsValuationModalOpen(false)}
+        />
 
-      <SitemapModal
-        isOpen={isSitemapOpen}
-        onClose={() => setIsSitemapOpen(false)}
-        onNavigate={handleNavigate}
-      />
+        <SitemapModal
+          isOpen={isSitemapOpen}
+          onClose={() => setIsSitemapOpen(false)}
+          onNavigate={handleNavigate}
+        />
 
-      <LegalModal
-        isOpen={isLegalOpen}
-        onClose={() => setIsLegalOpen(false)}
-        defaultTab={legalTab}
-      />
+        <LegalModal
+          isOpen={isLegalOpen}
+          onClose={() => setIsLegalOpen(false)}
+          defaultTab={legalTab}
+        />
 
-      <FAQModal
-        isOpen={isFaqOpen}
-        onClose={() => setIsFaqOpen(false)}
-      />
+        <FAQModal
+          isOpen={isFaqOpen}
+          onClose={() => setIsFaqOpen(false)}
+        />
 
-      <CookieBanner />
+        <CookieBanner />
 
-      <FloatingActions />
-    </div>
+        <FloatingActions />
+      </div>
+    </ErrorBoundary>
   );
 }

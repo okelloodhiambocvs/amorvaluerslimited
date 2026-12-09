@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { X, Send, MessageSquare, PhoneCall } from 'lucide-react';
 import { ValuationFormInput } from '../types';
+import {
+  sanitizeTextInput,
+  sanitizePhoneInput,
+  sanitizeStrictSubmit,
+  isValidEmail,
+  isValidPhone
+} from '../utils/sanitize';
 
 interface ValuationModalProps {
   isOpen: boolean;
@@ -9,6 +16,7 @@ interface ValuationModalProps {
 
 export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [formData, setFormData] = useState<ValuationFormInput>({
     fullName: '',
     email: '',
@@ -25,21 +33,52 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanName = sanitizeStrictSubmit(formData.fullName, 120);
+    const cleanEmail = sanitizeStrictSubmit(formData.email, 254);
+    const cleanPhone = sanitizePhoneInput(formData.phone);
+    const cleanLocation = sanitizeStrictSubmit(formData.location, 120);
+
+    if (!cleanName || cleanName.length < 2) {
+      setErrorMsg('Please enter a valid full name or company name.');
+      return;
+    }
+    if (!isValidPhone(cleanPhone)) {
+      setErrorMsg('Please enter a valid phone number.');
+      return;
+    }
+    if (!isValidEmail(cleanEmail)) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (!cleanLocation) {
+      setErrorMsg('Please specify the property location or county.');
+      return;
+    }
+
+    setErrorMsg('');
+    setFormData(prev => ({
+      ...prev,
+      fullName: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      location: cleanLocation,
+      message: sanitizeStrictSubmit(prev.message, 1000)
+    }));
     setSubmitted(true);
   };
 
   const handleWhatsAppRedirect = () => {
     const text = encodeURIComponent(
-      `Hello Amor Valuers Limited,\nI would like to request a valuation quote:\nName: ${formData.fullName}\nPhone: ${formData.phone}\nProperty Type: ${formData.propertyType}\nLocation: ${formData.location}\nPurpose: ${formData.purpose}\nBranch: ${formData.officeBranch}\nDetails: ${formData.message}`
+      `Hello Amor Valuers Limited,\nI would like to request a valuation quote:\nName: ${sanitizeStrictSubmit(formData.fullName, 120)}\nPhone: ${sanitizePhoneInput(formData.phone)}\nProperty Type: ${formData.propertyType}\nLocation: ${sanitizeStrictSubmit(formData.location, 120)}\nPurpose: ${formData.purpose}\nBranch: ${formData.officeBranch}\nDetails: ${sanitizeStrictSubmit(formData.message, 1000)}`
     );
-    window.open(`https://wa.me/254710157145?text=${text}`, '_blank');
+    window.open(`https://wa.me/254710157145?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in overflow-y-auto">
       <div className="bg-white w-full max-w-2xl shadow-2xl overflow-hidden border border-slate-200 my-8">
         {/* Header */}
-        <div className="bg-[#054457] text-white p-5 relative border-b-2 border-[#C68B0A]">
+        <div className="bg-[#01465A] text-white p-5 relative border-b-2 border-[#C68B0A]">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-1.5 text-slate-200 hover:text-white rounded-md hover:bg-white/10 transition-colors"
@@ -48,8 +87,8 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
             <X className="w-4 h-4" />
           </button>
           <div>
-            <h3 className="text-lg sm:text-xl font-heading font-normal text-white">
-              Request Valuation & Advisory Quote
+            <h3 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+              REQUEST A VALUATION QUOTE
             </h3>
             <p className="text-xs text-slate-200 mt-1">
               Receive an official valuation quote from our registered valuers and land economists.
@@ -61,11 +100,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
         <div className="p-6">
           {submitted ? (
             <div className="py-6 text-center space-y-4">
-              <h4 className="text-xl font-heading font-normal text-[#054457]">
-                Inquiry Received Successfully
+              <h4 className="text-xl font-heading font-bold uppercase text-[#01465A]">
+                INQUIRY RECEIVED
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                Thank you, <span className="font-semibold text-[#054457]">{formData.fullName}</span>. A Senior Land Economist from our <span className="font-semibold text-[#054457]">{formData.officeBranch}</span> office will review your specs and contact you within 2 business hours.
+                Thank you, <span className="font-semibold text-[#01465A]">{formData.fullName}</span>. A Senior Land Economist from our <span className="font-semibold text-[#01465A]">{formData.officeBranch}</span> office will review your specs and contact you within 2 business hours.
               </p>
 
               <div className="p-4 bg-slate-50 border border-slate-200 text-left text-xs space-y-1 text-slate-600 max-w-md mx-auto">
@@ -96,6 +135,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {errorMsg && (
+                <div className="px-3 py-2 bg-red-50 border border-red-200 text-red-700 text-xs rounded-md">
+                  {errorMsg}
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -104,10 +148,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
                   <input
                     type="text"
                     required
+                    maxLength={120}
                     value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, fullName: sanitizeTextInput(e.target.value, 120) })}
                     placeholder="e.g. Jane Kamau"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#054457] focus:bg-white transition-colors"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#01465A] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -118,10 +163,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
                   <input
                     type="tel"
                     required
+                    maxLength={20}
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, phone: sanitizePhoneInput(e.target.value) })}
                     placeholder="e.g. 0712 345 678"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#054457] focus:bg-white transition-colors"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#01465A] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -134,10 +180,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
                   <input
                     type="email"
                     required
+                    maxLength={254}
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, email: sanitizeTextInput(e.target.value, 254) })}
                     placeholder="e.g. client@company.co.ke"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#054457] focus:bg-white transition-colors"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#01465A] focus:bg-white transition-colors"
                   />
                 </div>
 
@@ -204,10 +251,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
                   <input
                     type="text"
                     required
+                    maxLength={120}
                     value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, location: sanitizeTextInput(e.target.value, 120) })}
                     placeholder="e.g. Westlands / Eldoret"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#054457] focus:bg-white transition-colors"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#01465A] focus:bg-white transition-colors"
                   />
                 </div>
               </div>
@@ -218,10 +266,11 @@ export const ValuationModal: React.FC<ValuationModalProps> = ({ isOpen, onClose 
                 </label>
                 <textarea
                   rows={3}
+                  maxLength={1000}
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) => setFormData({ ...formData, message: sanitizeTextInput(e.target.value, 1000) })}
                   placeholder="Provide property title deed number, estimated acreage, or deadline constraints..."
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#054457] focus:bg-white transition-colors"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#01465A] focus:bg-white transition-colors"
                 />
               </div>
 

@@ -57,7 +57,7 @@ export const WhyChooseUsFlowchart: React.FC<WhyChooseUsFlowchartProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="max-w-3xl space-y-1.5">
-          <h2 className="text-3xl sm:text-4xl font-heading font-normal text-[#01465A]">
+          <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-[#01465A]">
             {heading}
           </h2>
           {subtitle && (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Plus, Minus, CheckCircle2 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { SEOHead } from '../components/SEOHead';
 import { TrustIndicators } from '../components/TrustIndicators';
@@ -11,55 +11,55 @@ interface WhyChooseUsProps {
 }
 
 export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }) => {
-  const [openPillarIdx, setOpenPillarIdx] = useState<number | null>(0);
+  const [openPillarIdx, setOpenPillarIdx] = useState<number | null>(null);
 
   const pillars = [
     {
       num: '01',
       title: 'Registered & Licensed Professionals',
-      desc: 'Our technical valuation team consists of registered and licensed Land Economists and Valuers holding active practicing certificates issued by the Valuers Registration Board (VRB) under the Valuers Act Cap 532 of the Laws of Kenya, alongside corporate memberships with ISK and NEMA.',
-      bullets: ['Compliance with Valuers Act Cap 532', 'NEMA Certified Lead Environmental Experts', 'Corporate membership with ISK (VEMS Chapter)']
+      desc: 'Our technical valuation team consists of registered and licensed Land Economists and Valuers holding active practicing certificates and corporate accreditation.',
+      bullets: ['Active practicing licensure', 'Accredited Environmental Lead Experts', 'Professional ethical oversight']
     },
     {
       num: '02',
       title: 'Uncompromised Independent Reports',
-      desc: 'We maintain zero-conflict independence across open market appraisals, mortgage valuations for commercial banks, compulsory acquisition audits, and financial reporting appraisals. Findings reflect empirical market evidence, verified lease yields, and physical asset conditions.',
-      bullets: ['Zero-bias independence policy', 'Adherence to ISK Code of Ethics', 'Court and credit-committee defensible reports']
+      desc: 'We maintain zero-conflict independence across open market appraisals, mortgage valuations for commercial banks, compulsory acquisition audits, and financial reporting appraisals.',
+      bullets: ['Zero-bias independence policy', 'Adherence to strict ethical guidelines', 'Court and credit-committee defensible reports']
     },
     {
       num: '03',
       title: 'Data-Driven Market Analytics',
-      desc: 'Our valuation opinions are grounded in transaction data and macroeconomic land metrics across all 47 counties in Kenya, combining quantitative DCF modeling with qualitative field verification.',
-      bullets: ['47-county real estate transaction database', 'Econometric DCF yield and cap rate modeling', 'Verified lease and yield benchmarks']
+      desc: 'Our valuation opinions are grounded in transaction data and macroeconomic land metrics across all 47 counties in Kenya, combining quantitative modeling with qualitative field verification.',
+      bullets: ['47-county real estate transaction database', 'Econometric yield and cap rate modeling', 'Verified lease and sales benchmarks']
     },
     {
       num: '04',
       title: 'Advanced GIS & Drone Spatial Mapping',
-      desc: 'We integrate Geographic Information Systems (GIS), RTK drone aerial photogrammetry, and spatial boundary verification into land and infrastructure valuations to verify Registry Index Maps (RIM) against ground realities.',
+      desc: 'We integrate Geographic Information Systems (GIS), RTK drone aerial photogrammetry, and spatial boundary verification into land and infrastructure valuations.',
       bullets: ['Sub-meter RTK drone aerial photogrammetry', 'Automated GIS boundary and beacon overlays', 'Digital spatial wayleave encroachment detection']
     },
     {
       num: '05',
-      title: 'Modern International Valuation Methodologies',
-      desc: 'Our valuation frameworks align with International Valuation Standards (IVS), RICS Red Book best practices, and IFRS 16 / IAS 16, applying Direct Market Comparison, Income Capitalization, DCF, Depreciated Replacement Cost (DRC), and Residual Land Analysis.',
-      bullets: ['Adherence to IVS and RICS Red Book', 'IFRS 16 and IAS 16 balance sheet compliance', 'Multi-scenario DCF and residual modeling']
+      title: 'Modern Valuation Methodologies',
+      desc: 'We apply Direct Market Comparison, Income Capitalization, Discounted Cash Flow (DCF), Depreciated Replacement Cost (DRC), and Residual Land Analysis across assignments.',
+      bullets: ['Multi-method valuation triangulation', 'Balance sheet and asset audit alignment', 'Multi-scenario DCF and residual modeling']
     },
     {
       num: '06',
       title: 'Double-Tier Quality Assurance Framework',
-      desc: 'Before any valuation report is sealed and dispatched, it undergoes dual-tier peer review: first by a Senior Quality Auditor checking registry searches and beacon coordinates, and second by a Principal Registered Valuer.',
+      desc: 'Before any valuation report is sealed and dispatched, it undergoes dual-tier peer review by both a Senior Quality Auditor and a Principal Registered Valuer.',
       bullets: ['Dual-layer peer review and cross-verification', 'Registry search and beacon audit validation', 'Defect-free report assurance']
     },
     {
       num: '07',
       title: 'Strategic National Presence Across Kenya',
-      desc: 'With regional branch offices in Nairobi, Kisumu, Eldoret, and Mombasa, Amor Valuers Limited delivers rapid coverage across all 47 counties with deep familiarity with regional land registries and county planning regulations.',
-      bullets: ['Physical offices in Nairobi, Kisumu, Eldoret & Mombasa', 'Local county land registry familiarity', 'Fast mobilization for regional county assignments']
+      desc: 'With regional branch offices in Nairobi, Kisumu, Eldoret, and Mombasa, Amor Valuers Limited delivers rapid coverage across all 47 counties.',
+      bullets: ['Physical offices in Nairobi, Kisumu, Eldoret & Mombasa', 'Local county land registry familiarity', 'Fast mobilization for regional assignments']
     },
     {
       num: '08',
       title: 'Fast-Track Express Turnarounds',
-      desc: 'We operate dedicated express field teams capable of delivering standard residential and commercial valuation reports within 48 to 72 hours, with secure digital PDF dispatches directly to credit officers.',
+      desc: 'We operate dedicated express field teams capable of delivering standard residential and commercial valuation reports within 48 to 72 hours.',
       bullets: ['Express 48 to 72 hour turnaround options', 'Direct secure PDF transmission to lenders', 'Real-time inspection status updates']
     }
   ];
@@ -74,11 +74,11 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
       {/* Header Banner */}
       <section className="bg-[#01465A] text-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight">
-            Why Choose Amor Valuers Limited
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold uppercase tracking-wide">
+            WHY CHOOSE US
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-3xl leading-relaxed">
-            Combining technical excellence, spatial precision, international standard methodologies, and uncompromising integrity to protect and optimize your real estate assets.
+            Combining technical excellence, spatial precision, and uncompromising integrity to protect and optimize your real estate assets.
           </p>
         </div>
       </section>
@@ -87,26 +87,23 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
       <section className="bg-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <WhyChooseUsFlowchart
-            heading="Why Choose Us?"
+            heading="WHY CHOOSE US"
             subtitle="The four pillars guiding every instruction from inspection to certified valuation delivery."
           />
         </div>
       </section>
 
-      {/* Technical Standards & Execution Pillars — INTERACTIVE DROPDOWN ACCORDION */}
+      {/* Technical Standards & Execution Pillars — INTERACTIVE DROPDOWNS (CLOSED BY DEFAULT, + ICON) */}
       <section className="bg-[#01465A] text-white py-10 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Sticky Executive Summary */}
+          {/* Left Executive Summary */}
           <div className="lg:col-span-5 space-y-5">
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#F6C453]">
-                Execution Architecture
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-heading font-normal text-white leading-tight">
-                Technical Standards & Execution Pillars
+              <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white leading-tight">
+                TECHNICAL STANDARDS
               </h2>
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
-                Every assignment follows eight strict quality, spatial verification, and governance checkpoints before a sealed valuation report leaves our practice.
+                Every assignment follows eight strict quality, spatial verification, and governance checkpoints before a sealed valuation report leaves our practice. Click the plus icon on any pillar to read more.
               </p>
             </div>
 
@@ -128,8 +125,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
                   <div className="text-xs text-slate-300">Nationwide GIS Coverage</div>
                 </div>
                 <div>
-                  <div className="text-lg font-heading font-semibold text-white">IVS · RICS</div>
-                  <div className="text-xs text-slate-300">Global Valuation Norms</div>
+                  <div className="text-lg font-heading font-semibold text-white">4 Regional Hubs</div>
+                  <div className="text-xs text-slate-300">Rapid Mobilization</div>
                 </div>
               </div>
               <div className="pt-2">
@@ -144,7 +141,7 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
             </div>
           </div>
 
-          {/* Right Dropdown Accordions */}
+          {/* Right Dropdown Accordions (closed by default, Plus/Minus) */}
           <div className="lg:col-span-7 space-y-2.5">
             {pillars.map((pillar, idx) => {
               const isOpen = openPillarIdx === idx;
@@ -171,11 +168,11 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
                         {pillar.title}
                       </span>
                     </div>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#F6C453] shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-[#F6C453] shrink-0" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-[#F6C453] shrink-0" />
+                    )}
                   </button>
 
                   {isOpen && (
@@ -208,8 +205,8 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenValuationModal }
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5">
-              <h3 className="text-2xl font-heading font-normal text-white">
-                Experience the Amor Standard Today
+              <h3 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+                GET STARTED TODAY
               </h3>
               <p className="text-sm text-slate-200 max-w-xl">
                 Submit your property valuation instructions or request a formal technical proposal from our senior land economists.

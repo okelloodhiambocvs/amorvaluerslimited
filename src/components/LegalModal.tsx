@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Printer, Search } from 'lucide-react';
+import { sanitizeTextInput } from '../utils/sanitize';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -36,13 +37,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm animate-fade-in overflow-y-auto">
       <div className="bg-white text-slate-800 w-full max-w-4xl max-h-[90vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden my-auto">
         {/* Header Bar */}
-        <div className="px-6 py-4 bg-[#054457] text-white border-b-2 border-[#C68B0A] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-[#01465A] text-white border-b-2 border-[#C68B0A] flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-heading font-normal text-white">
-              {activeTab === 'privacy' ? 'Data Privacy & Protection Policy' : 'Terms & Conditions of Engagement'}
+            <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+              {activeTab === 'privacy' ? 'PRIVACY POLICY' : 'TERMS & CONDITIONS'}
             </h2>
             <p className="text-xs text-slate-200">
-              Statutory Compliance under the Laws of Kenya & International Valuation Standards (IVS).
+              Statutory Compliance under the Laws of Kenya.
             </p>
           </div>
 
@@ -71,7 +72,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               onClick={() => setActiveTab('privacy')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 activeTab === 'privacy'
-                  ? 'bg-[#054457] text-white'
+                  ? 'bg-[#01465A] text-white'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
@@ -82,7 +83,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               onClick={() => setActiveTab('terms')}
               className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 activeTab === 'terms'
-                  ? 'bg-[#054457] text-white'
+                  ? 'bg-[#01465A] text-white'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
@@ -94,10 +95,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
+              maxLength={100}
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => setSearchTerm(sanitizeTextInput(e.target.value, 100))}
               placeholder="Filter clause or keyword..."
-              className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#054457]"
+              className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#01465A]"
             />
           </div>
         </div>

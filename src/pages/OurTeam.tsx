@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, Scale, Leaf, Mail, ChevronDown, ChevronUp } from 'lucide-react';
+import { Award, Scale, Leaf, Mail, Plus, Minus } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data/companyData';
 import { PageRoute } from '../types';
 import { SEOHead } from '../components/SEOHead';
@@ -16,7 +16,7 @@ const TEAM_CARD_THEMES = [
 ];
 
 export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
-  const [expandedId, setExpandedId] = useState<string | null>(TEAM_MEMBERS[0]?.id || null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
     <div className="bg-white animate-fade-in">
@@ -28,8 +28,8 @@ export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
       {/* Header Banner */}
       <section className="bg-[#01465A] text-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight">
-            Our Multidisciplinary Team
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold uppercase tracking-wide">
+            OUR LEADERSHIP TEAM
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
             Registered Valuers, Land Economists, NEMA Environmental Experts, Financial Consultants, and Strategic Communications Specialists.
@@ -39,7 +39,7 @@ export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
 
       {/* Team Grid — Stepped Color-Framed Dossier Cards */}
       <section className="bg-slate-50/70 py-10 lg:py-12">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           {TEAM_MEMBERS.map((member, idx) => {
             const theme = TEAM_CARD_THEMES[idx % TEAM_CARD_THEMES.length];
             const HeaderIcon = theme.Icon;
@@ -117,7 +117,7 @@ export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
                         {member.expertise.join(' · ')}
                       </div>
 
-                      {/* Expandable Credentials & Assignments */}
+                      {/* Expandable Credentials & Assignments (closed by default, Plus/Minus toggle) */}
                       <div className="pt-1">
                         <button
                           type="button"
@@ -126,8 +126,8 @@ export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
                           className="text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                           style={{ color: theme.color }}
                         >
-                          <span>{isExpanded ? 'Hide Credentials & Assignments' : 'View Credentials & Assignments'}</span>
-                          {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                          {isExpanded ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                          <span>{isExpanded ? 'Hide Credentials' : 'Credentials & Assignments'}</span>
                         </button>
 
                         {isExpanded && (
@@ -203,11 +203,11 @@ export const OurTeam: React.FC<OurTeamProps> = ({ onOpenValuationModal }) => {
       {/* Professional Standards Banner — LOGO DEEP TEAL/GREEN */}
       <section className="py-8 lg:py-10 bg-[#01465A] text-white">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 text-center space-y-2.5">
-          <h3 className="text-2xl font-heading font-normal text-white">
-            Continuous Accreditation & Compliance
+          <h3 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+            ACCREDITATION & COMPLIANCE
           </h3>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            All reports certified by Amor Valuers Limited undergo multi-tiered peer review to maintain compliance with the Valuers Act Cap 532, Institution of Surveyors of Kenya (ISK), and International Valuation Standards (IVS).
+            All reports certified by Amor Valuers Limited undergo multi-tiered peer review to maintain rigorous valuation and reporting standards.
           </p>
         </div>
       </section>

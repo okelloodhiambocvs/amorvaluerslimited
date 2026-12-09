@@ -101,19 +101,19 @@ export const Services: React.FC<ServicesProps> = ({
 
             <div className="flex items-center gap-3">
               <ServiceIcon className="w-7 h-7 text-[#F6C453] shrink-0" />
-              <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-heading font-bold uppercase tracking-wide text-white">
                 {activeService.title}
               </h1>
             </div>
           </div>
         </section>
 
-        {/* 1. Consolidated Overview: About This Service */}
+        {/* 1. Consolidated Overview */}
         <section className="bg-white py-8 lg:py-10">
           <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-8 space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-heading font-normal text-[#01465A]">
-                About {activeService.title}
+              <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-[#01465A]">
+                SERVICE OVERVIEW
               </h2>
               <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
                 {activeService.fullDesc}
@@ -156,7 +156,7 @@ export const Services: React.FC<ServicesProps> = ({
 
           {/* Centered Title & Subtitle */}
           <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-10 text-center space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-heading font-semibold uppercase tracking-wide text-[#01465A]">
+            <h2 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-[#01465A]">
               HOW WE DELIVER
             </h2>
             <p className="text-slate-500 text-base sm:text-lg max-w-2xl mx-auto">
@@ -228,8 +228,8 @@ export const Services: React.FC<ServicesProps> = ({
           <div className="max-w-7xl mx-auto px-4 lg:px-8">
             <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <h3 className="text-2xl font-heading font-normal text-white">
-                  Request a Quote for {activeService.title}
+                <h3 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+                  REQUEST A QUOTE
                 </h3>
                 <p className="text-sm text-slate-200">
                   Submit your instructions or schedule an inspection with our Senior Registered Valuers.
@@ -260,8 +260,8 @@ export const Services: React.FC<ServicesProps> = ({
       {/* Header Banner */}
       <section className="bg-[#01465A] text-white py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-3">
-          <h1 className="text-3xl sm:text-5xl font-heading font-normal tracking-tight">
-            Valuation, Advisory & Environmental Services
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold uppercase tracking-wide">
+            OUR CORE SERVICES
           </h1>
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
             Select any service below to view its consolidated scope, unique delivery plan, and request a quotation.
@@ -336,8 +336,8 @@ export const Services: React.FC<ServicesProps> = ({
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="bg-[#01465A] text-white p-6 lg:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5">
-              <h3 className="text-2xl font-heading font-normal text-white">
-                Need a Custom Valuation or Advisory Proposal?
+              <h3 className="text-lg sm:text-xl font-heading font-bold uppercase tracking-wide text-white">
+                REQUEST A PROPOSAL
               </h3>
               <p className="text-sm text-slate-200">
                 Contact our Senior Registered Valuers across Nairobi, Kisumu, Eldoret, and Mombasa.
